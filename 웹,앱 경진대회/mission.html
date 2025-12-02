@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Mission</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* 스크롤바 숨기기 */
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 체크박스 애니메이션 */
+        .check-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 캘린더 확장 애니메이션 */
+        #full-calendar {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #full-calendar.expanded {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* 화살표 회전 애니메이션 */
+        #calendar-arrow {
+            transition: transform 0.3s ease;
+        }
+        #calendar-arrow.rotate {
+            transform: rotate(180deg);
+        }
+        
+        /* CSS 필터: 흰색 아이콘 만들기 */
+        .filter-white {
+            filter: brightness(0) invert(1);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex justify-center items-center min-h-screen">
+
+    <!-- 모바일 컨테이너 -->
+    <div class="bg-[#FDFEF8] w-[412px] h-[917px] relative overflow-hidden shadow-2xl rounded-3xl flex flex-col">
+        
+        <!-- 1. 헤더 영역 -->
+        <header class="w-full bg-[#526330] pt-6 pb-4 px-6 flex justify-between items-center text-[#FDFEF8] relative z-20">
+            <h1 class="text-2xl font-medium">My Mission</h1>
+            <!-- 포인트 표시 -->
+            <div class="flex items-center gap-2 bg-[#333c20] px-3 py-1 rounded-full border border-[#728156]">
+                <span class="text-xs text-[#a0cfa0]">PTS</span>
+                <span id="user-points" class="font-bold text-lg">1,250</span>
+            </div>
+        </header>
+
+        <!-- 2. 달력 영역 (자동 날짜) -->
+        <section class="bg-[#333c20] w-full px-4 pb-2 rounded-b-3xl relative z-10 shadow-md">
+            <!-- 월 표시 (자동 업데이트) -->
+            <div id="current-month" class="bg-[#FDFEF8] text-black px-4 py-2 text-sm font-medium w-full mb-3 rounded-sm">
+                <!-- JS로 채워짐 -->
+            </div>
+
+            <!-- 요일 헤더 -->
+            <div class="grid grid-cols-7 text-center text-[#FDFEF8] text-xs mb-2 opacity-80">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+
+            <!-- 주간 날짜 리스트 (자동 생성) -->
+            <div id="weekly-dates" class="grid grid-cols-7 text-center gap-1 mb-2">
+                <!-- JS로 날짜들이 생성됨 -->
+            </div>
+
+            <!-- 확장된 월간 달력 (숨김 상태) -->
+            <div id="full-calendar" class="border-t border-[#697c47]/50 mt-2 pt-2 pb-2">
+                <div class="grid grid-cols-7 text-center gap-y-3 gap-x-1 text-[#FDFEF8]/90 text-sm">
+                    <!-- 10월 (이전 달) -->
+                    <div class="text-[#FDFEF8]/30">26</div><div class="text-[#FDFEF8]/30">27</div><div class="text-[#FDFEF8]/30">28</div><div class="text-[#FDFEF8]/30">29</div><div class="text-[#FDFEF8]/30">30</div><div class="text-[#FDFEF8]/30">31</div>
+                    
+                    <!-- 11월 (현재 달) -->
+                    <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div>
+                    <div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div>
+                    <div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div>
+                    <div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div>
+                    <div>29</div><div>30</div>
+                    
+                    <!-- 12월 (다음 달) -->
+                    <div class="text-[#FDFEF8]/30">1</div><div class="text-[#FDFEF8]/30">2</div><div class="text-[#FDFEF8]/30">3</div><div class="text-[#FDFEF8]/30">4</div><div class="text-[#FDFEF8]/30">5</div><div class="text-[#FDFEF8]/30">6</div>
+                </div>
+            </div>
+
+            <!-- 확장 버튼 -->
+            <div class="flex justify-center mt-1 pb-1 cursor-pointer" onclick="toggleCalendar()">
+                <svg id="calendar-arrow" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#FDFEF8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- 3. 미션 리스트 영역 -->
+        <main class="flex-1 overflow-y-auto scrollbar-hide px-5 pt-6 pb-[200px] w-full bg-[#FDFEF8]">
+            
+            <!-- 미션 추가 카드 -->
+            <div class="w-full bg-[#CDE89D] rounded-[20px] p-6 mb-6 flex justify-between items-center shadow-sm">
+                <span class="text-[#243505] text-xl font-medium">Add a mission</span>
+                <button onclick="addNewMission()" class="w-10 h-10 bg-[#243505] rounded-full flex items-center justify-center text-white hover:bg-[#333c20] transition shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 미션 아이템 컨테이너 -->
+            <div id="mission-list" class="space-y-4">
+                
+                <!-- 미션 1 -->
+                <div class="mission-item w-full h-[100px] bg-[#556B2F] rounded-[20px] px-6 flex items-center justify-between shadow-md transition-all duration-300">
+                    <span class="text-[#FDFEF8] text-lg font-medium">Helping anyone in need</span>
+                    <button class="check-btn w-12 h-12 rounded-full bg-[#FDFEF8] flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-gray-100" onclick="toggleCheck(this)">
+                        <svg class="w-8 h-8 text-[#556B2F] opacity-0 transform scale-50 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 미션 2 -->
+                <div class="mission-item w-full h-[100px] bg-[#435525] rounded-[20px] px-6 flex items-center justify-between shadow-md transition-all duration-300 opacity-90">
+                    <span class="text-[#FDFEF8]/80 text-lg font-medium line-through decoration-[#FDFEF8]/50">Picking up trash</span>
+                    <button class="check-btn w-12 h-12 rounded-full bg-[#243505] flex items-center justify-center cursor-pointer transition-colors duration-300" onclick="toggleCheck(this)">
+                        <svg class="w-8 h-8 text-[#FDFEF8] opacity-100 transform scale-100 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- 4. 하단 네비게이션 (Footer) -->
+        <footer class="absolute bottom-0 left-0 w-full h-[230px] z-30 pointer-events-none">
+            
+            <!-- 하단 바 녹색 배경 -->
+            <div class="absolute bottom-0 w-full h-[90px] bg-[#697c47] z-0 pointer-events-auto"></div>
+
+            <!-- 아이콘 네비게이션 -->
+            <div class="absolute bottom-[20px] left-0 w-full flex items-end px-6 z-20 pointer-events-auto">
+                
+                <!-- Writing -->
+                <a href="writing.html" class="flex flex-col items-center gap-1 mr-7 group cursor-pointer">
+                    <div class="w-12 h-12 flex items-center justify-center transition duration-200 group-hover:scale-105">
+                        <img src="./images/i-c0n11.png" alt="writing" 
+                             class="w-8 h-8 object-contain filter-white"
+                             onerror="this.src='https://placehold.co/32x32/000000/transparent?text=W'">
+                    </div>
+                    <span class="text-[#f5fee9] text-[10px] italic font-medium">writing</span>
+                </a>
+
+                <!-- Regional Groups -->
+                <a href="http://127.0.0.1:5500/map.html" class="flex flex-col items-center gap-0.5 mr-7 group cursor-pointer">
+                    <div class="w-12 h-12 flex items-center justify-center transition duration-200 group-hover:scale-105">
+                        <img src="./images/i-con2.png" alt="regional groups" 
+                             class="w-10 h-10 object-contain drop-shadow-lg"
+                             onerror="this.src='https://placehold.co/44x44/333c20/transparent?text=R'">
+                    </div>
+                    <span class="text-[#f5fee9] text-[10px] italic font-bold text-center leading-3 relative -top-1">
+                        regional<br>groups
+                    </span>
+                </a>
+
+                <!-- Mission (현재 활성화됨 - 박스 제거됨) -->
+                <a href="mission.html" class="flex flex-col items-center gap-1 group cursor-pointer">
+                    <!-- 배경색 및 둥근 모서리 클래스 제거 -->
+                    <div class="w-12 h-12 flex items-center justify-center transition duration-200 group-hover:scale-105">
+                        <img src="./images/i-cong3.png" alt="mission" 
+                             class="w-14 h-14 object-contain"
+                             onerror="this.src='https://placehold.co/32x32/000000/transparent?text=M'">
+                    </div>
+                    <span class="text-[#34421b] text-[10px] italic font-bold">mission</span>
+                </a>
+            </div>
+
+            <!-- Home 버튼 -->
+            <a href="index.html" class="absolute bottom-[30px] right-[20px] w-[130px] h-[130px] z-30 pointer-events-auto cursor-pointer group">
+                <div class="w-full h-full bg-[#38471d] rounded-full flex flex-col items-center justify-center shadow-2xl border-4 border-[#8ba363] transition group-hover:bg-[#2f3b18]">
+                    <img src="./images/i-con4.png" alt="home" 
+                         class="w-12 h-12 object-contain mb-1 filter-white"
+                         onerror="this.src='https://placehold.co/48x48/000000/transparent?text=H'">
+                    <span class="text-[#f5fee9] text-xl font-medium italic">home</span>
+                </div>
+            </a>
+        </footer>
+
+    </div>
+
+    <!-- 기능 스크립트 -->
+    <script>
+        let currentPoints = 1250;
+        const pointsEl = document.getElementById('user-points');
+        
+        // 0. 날짜 자동 생성 로직
+        function initCalendar() {
+            const today = new Date();
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            
+            // 월 표시 업데이트
+            document.getElementById('current-month').innerText = monthNames[today.getMonth()];
+
+            const weeklyContainer = document.getElementById('weekly-dates');
+            weeklyContainer.innerHTML = ''; // 초기화
+
+            // 이번 주의 시작일(일요일) 계산
+            const currentDay = today.getDay(); // 0(일) ~ 6(토)
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - currentDay);
+
+            // 일~토 (7일) 생성
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(startOfWeek);
+                date.setDate(startOfWeek.getDate() + i);
+                
+                const dateNum = date.getDate();
+                const isToday = (date.toDateString() === today.toDateString());
+
+                let dateHtml = '';
+                if (isToday) {
+                    // 오늘 날짜 스타일
+                    dateHtml = `
+                        <div class="flex flex-col items-center justify-center w-10 h-10 rounded-full bg-[#243505] text-[#FDFEF8] font-bold mx-auto border-2 border-[#697c47] relative">
+                            ${dateNum}
+                            <div id="today-dot" class="absolute -bottom-1 w-1.5 h-1.5 bg-[#a0cfa0] rounded-full hidden"></div>
+                        </div>
+                    `;
+                } else {
+                    // 일반 날짜 스타일
+                    dateHtml = `
+                        <div class="flex flex-col items-center justify-center w-10 h-10 rounded-full bg-[#FDFEF8] text-[#333c20] font-medium mx-auto">
+                            ${dateNum}
+                        </div>
+                    `;
+                }
+                weeklyContainer.innerHTML += dateHtml;
+            }
+        }
+
+        // 1. 체크박스 토글 & 포인트
+        function toggleCheck(btn) {
+            const svg = btn.querySelector('svg');
+            const item = btn.closest('.mission-item');
+            const textSpan = item.querySelector('span');
+            const isChecked = btn.classList.contains('bg-[#243505]');
+
+            if (!isChecked) {
+                // 체크 함 (+50)
+                btn.classList.remove('bg-[#FDFEF8]');
+                btn.classList.add('bg-[#243505]');
+                svg.classList.remove('opacity-0', 'scale-50', 'text-[#556B2F]');
+                svg.classList.add('opacity-100', 'scale-100', 'text-[#FDFEF8]');
+                textSpan.classList.add('line-through', 'decoration-[#FDFEF8]/50', 'text-[#FDFEF8]/80');
+                textSpan.classList.remove('text-[#FDFEF8]');
+                item.classList.add('bg-[#435525]', 'opacity-90');
+                item.classList.remove('bg-[#556B2F]');
+                updatePoints(50);
+            } else {
+                // 체크 해제 (차감 X)
+                btn.classList.add('bg-[#FDFEF8]');
+                btn.classList.remove('bg-[#243505]');
+                svg.classList.add('opacity-0', 'scale-50', 'text-[#556B2F]');
+                svg.classList.remove('opacity-100', 'scale-100', 'text-[#FDFEF8]');
+                textSpan.classList.remove('line-through', 'decoration-[#FDFEF8]/50', 'text-[#FDFEF8]/80');
+                textSpan.classList.add('text-[#FDFEF8]');
+                item.classList.remove('bg-[#435525]', 'opacity-90');
+                item.classList.add('bg-[#556B2F]');
+            }
+            // 완료 상태 확인 후 점 표시 업데이트
+            setTimeout(() => {
+                const todayDot = document.getElementById('today-dot');
+                const completedItems = document.querySelectorAll('.mission-item.bg-\\[\\#435525\\]');
+                if (todayDot) {
+                    if (completedItems.length > 0) todayDot.classList.remove('hidden');
+                    else todayDot.classList.add('hidden');
+                }
+            }, 50);
+        }
+
+        function updatePoints(amount) {
+            const start = currentPoints;
+            const end = currentPoints + amount;
+            currentPoints = end;
+            const duration = 500;
+            const startTime = performance.now();
+
+            function animate(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeProgress = 1 - Math.pow(1 - progress, 3);
+                const val = Math.floor(start + (amount * easeProgress));
+                pointsEl.innerText = val.toLocaleString();
+                if (progress < 1) requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function toggleCalendar() {
+            const calendar = document.getElementById('full-calendar');
+            const arrow = document.getElementById('calendar-arrow');
+            calendar.classList.toggle('expanded');
+            arrow.classList.toggle('rotate');
+        }
+
+        function addNewMission() {
+            const text = prompt("Enter your new mission:");
+            if (text) {
+                const list = document.getElementById('mission-list');
+                const newItem = document.createElement('div');
+                newItem.className = "mission-item w-full h-[100px] bg-[#556B2F] rounded-[20px] px-6 flex items-center justify-between shadow-md transition-all duration-300";
+                newItem.innerHTML = `
+                    <span class="text-[#FDFEF8] text-lg font-medium">${text}</span>
+                    <button class="check-btn w-12 h-12 rounded-full bg-[#FDFEF8] flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-gray-100" onclick="toggleCheck(this)">
+                        <svg class="w-8 h-8 text-[#556B2F] opacity-0 transform scale-50 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </button>
+                `;
+                list.insertBefore(newItem, list.firstChild);
+            }
+        }
+        
+        // 초기화 실행
+        initCalendar();
+        
+        // 페이지 로드 시 기존 완료된 미션이 있는지 확인하여 점 표시
+        setTimeout(() => {
+            const todayDot = document.getElementById('today-dot');
+            const completedItems = document.querySelectorAll('.mission-item.bg-\\[\\#435525\\]');
+            if (todayDot && completedItems.length > 0) {
+                todayDot.classList.remove('hidden');
+            }
+        }, 100);
+    </script>
+</body>
+</html>

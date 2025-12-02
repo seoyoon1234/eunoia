@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whole Post UI</title>
+    <!-- 아이콘 사용을 위한 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 폰트: Noto Sans KR (한글), Varela Round (영문) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Varela+Round&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./post.css">
+</head>
+<body>
+
+    <div class="phone-container">
+        <!-- 메인 헤더 -->
+        <header>
+            <div class="back-btn"><i class="fas fa-arrow-left"></i></div>
+            <h1>whole post</h1>
+            <div style="width: 24px;"></div> <!-- 중앙 정렬을 위한 빈 공간 -->
+        </header>
+
+        <main>
+            <!-- 게시글 1 -->
+            <article class="post-card" id="post-1">
+                <div class="badge-container">
+                    <span class="badge-text">other</span>
+                    <a href="mypage.html" class="profile-img-wrapper">
+                        <!-- 여우 이미지 -->
+                        <img src="https://cdn-icons-png.flaticon.com/512/4322/4322992.png" alt="Fox">
+                    </a>
+                </div>
+                <div class="post-date">2025년 11월 20일 오후 7:31분</div>
+                <div class="post-content">
+                    오늘 지하철에서 힘들어 보이는 어르신이 계셔서 주변 사람들과 함께 자연스럽게 자리 양보를 했음!! 어르신이 고맙다고 웃으며 인사해 주셔서 기분이 좋았당! ㅎ~ㅎ
+                </div>
+                <span class="read-more-btn" onclick="openModal('post-1')">자세히 보기</span>
+            </article>
+
+            <!-- 게시글 2 -->
+            <article class="post-card" id="post-2">
+                <div class="badge-container">
+                    <span class="badge-text">other</span>
+                    <a href="mypage.html" class="profile-img-wrapper">
+                        <!-- 병아리 이미지 -->
+                        <img src="https://cdn-icons-png.flaticon.com/512/2663/2663067.png" alt="Chick">
+                    </a>
+                </div>
+                <div class="post-date">2025년 11월 23일 오후 9:36분</div>
+                <div class="post-content">
+                    오늘 지하철에서 힘들어 보이는 어르신이 계셔서 주변 사람들과 함께 자연스럽게 자리 양보를 했음!! 어르신이 고맙다고 웃으며 인사해 주셔서 기분이 좋았당! ㅎ~ㅎ
+                </div>
+                <span class="read-more-btn" onclick="openModal('post-2')">자세히 보기</span>
+            </article>
+
+            <!-- 게시글 3 -->
+            <article class="post-card" id="post-3">
+                <div class="badge-container">
+                    <span class="badge-text">other</span>
+                    <a href="mypage.html" class="profile-img-wrapper">
+                        <!-- 곰 이미지 -->
+                        <img src="https://cdn-icons-png.flaticon.com/512/2313/2313363.png" alt="Bear">
+                    </a>
+                </div>
+                <div class="post-date">2025년 11월 20일 오후 7:31분</div>
+                <div class="post-content">
+                    오늘 지하철에서 힘들어 보이는 어르신이 계셔서 주변 사람들과 함께 자연스럽게 자리 양보를 했음!! 어르신이 고맙다고 웃으며 인사해 주셔서 기분이 좋았당! ㅎ~ㅎ
+                </div>
+                <span class="read-more-btn" onclick="openModal('post-3')">자세히 보기</span>
+            </article>
+        </main>
+
+        <!-- 배경 장식용 원 (홈버튼 뒤) -->
+        <div class="home-bg-circle"></div>
+
+        <!-- 하단 네비게이션 -->
+        <nav class="navbar">
+            <!-- 1. Writing -->
+            <a href="http://127.0.0.1:5500/page1.html" class="nav-link">
+                <i class="far fa-edit nav-icon-box" style="color: white; -webkit-text-stroke: 0;"></i>
+                <span class="nav-text">writing</span>
+            </a>
+            
+            <!-- 2. Regional Groups -->
+            <a href="http://127.0.0.1:5500/map.html" class="nav-link">
+                <i class="fas fa-heart nav-icon-box" style="-webkit-text-stroke: 2px white;"></i>
+                <span class="nav-text">regional<br>groups</span>
+            </a>
+            
+            <!-- 3. Mission -->
+            <a href="http://127.0.0.1:5500/mission/mission.html" class="nav-link" style="margin-right: 60px;"> <!-- 홈버튼 공간 확보 -->
+                <i class="fas fa-list-ul nav-icon-box" style="color: white; -webkit-text-stroke: 0;"></i>
+                <span class="nav-text">mission</span>
+            </a>
+        </nav>
+
+        <!-- 4. Home Button (독립적인 위치) -->
+        <a href="http://127.0.0.1:5500/main/main.html" class="nav-home-link">
+            <div class="home-icon-card">
+                <i class="fas fa-home"></i>
+            </div>
+            <span class="home-text">home</span>
+        </a>
+
+        <!-- 전체화면 모달 (숨겨져 있음) -->
+        <div id="fullPostModal" class="fullscreen-modal">
+            <div class="modal-header">
+                <div class="modal-back" onclick="closeModal()"><i class="fas fa-arrow-left"></i></div>
+                <div class="modal-title">whole post</div>
+            </div>
+            <div class="modal-body">
+                <div id="modalDate" class="modal-date"></div>
+                <div id="modalContent" class="modal-text"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 자세히 보기 클릭 시 실행되는 함수
+        function openModal(postId) {
+            const card = document.getElementById(postId);
+            const date = card.querySelector('.post-date').innerText;
+            const content = card.querySelector('.post-content').innerText;
+
+            // 모달에 내용 채우기
+            document.getElementById('modalDate').innerText = date;
+            document.getElementById('modalContent').innerText = content;
+
+            // 모달 보이기 (Flex로 설정하여 보이게 함)
+            document.getElementById('fullPostModal').style.display = 'flex';
+        }
+
+        // 뒤로가기 클릭 시 실행되는 함수
+        function closeModal() {
+            document.getElementById('fullPostModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

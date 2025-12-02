@@ -1,0 +1,296 @@
+/* --- 기본 설정 --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #111827; /* 어두운 배경 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- 모바일 화면 프레임 --- */
+.mobile-frame {
+    width: 412px;
+    height: 917px;
+    background-color: #fbffeb; /* 연한 크림색 */
+    border-radius: 24px;       /* 둥근 모서리 */
+    position: relative;        /* 자식 요소들의 기준점 */
+    overflow: hidden;          /* 튀어나온 부분 숨김 */
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5); /* 그림자 */
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- 상단 헤더 --- */
+.top-header {
+    width: 100%;
+    height: 49px;
+    background-color: #697c47; /* 쑥색 */
+    flex-shrink: 0;
+}
+
+/* --- 메뉴 탭 (Local Map / Rank) --- */
+.nav-tabs {
+    display: flex;
+    height: 102px;
+    flex-shrink: 0;
+    z-index: 20;
+}
+
+.tab-item {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* 활성화된 탭 스타일 */
+.tab-item.active {
+    background-color: #333c20;
+    color: white;
+}
+.tab-item.active:hover { background-color: #2f3b18; }
+
+/* 비활성화된 탭 스타일 */
+.tab-item.inactive {
+    background-color: #fbffeb;
+    color: #273709;
+    border-bottom: 2px solid #fbffeb;
+}
+
+/* --- 메인 콘텐츠 (순위 목록) --- */
+.rank-list {
+    flex: 1;
+    overflow-y: auto;          /* 스크롤 가능하게 */
+    padding: 24px 13px 200px 13px; /* 여백: 위 좌 아래 우 */
+    
+    /* 스크롤바 숨기기 */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.rank-list::-webkit-scrollbar { display: none; }
+
+/* 순위 카드 공통 스타일 */
+.rank-card {
+    position: relative;
+    width: 100%;
+    height: 140px;
+    margin-bottom: 35px;
+}
+.rank-card.faded { opacity: 0.5; } /* 투명도 적용 */
+
+/* 카드 정보 박스 (우측) */
+.card-info {
+    position: absolute;
+    right: 0;
+    width: 320px;
+    height: 140px;
+    background-color: #718c3d;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+
+/* 지역 이름 배지 */
+.badge {
+    width: 116px;
+    height: 38px;
+    background-color: #f6ffe7;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #212e08;
+    margin-bottom: 16px;
+}
+
+.temperature {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    color: #f8ffeb;
+    font-weight: 500;
+}
+
+/* 게이지 바 배경 */
+.progress-track {
+    width: 100%;
+    height: 27px;
+    background-color: #e1ffb7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+    position: relative;
+}
+/* 게이지 바 채움 */
+.progress-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background-color: #2b4006;
+    border-radius: 20px;
+}
+
+/* 순위 숫자 (좌측 원) */
+.rank-number {
+    position: absolute;
+    top: 45px;
+    left: 8px;
+    width: 50px;
+    height: 50px;
+    background-color: #333c20;
+    border-radius: 50%;
+    color: #fafff2;
+    font-size: 24px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fbffeb;
+    z-index: 10;
+}
+
+/* --- My Area (내 구역) --- */
+.my-area-overlay {
+    position: absolute;
+    bottom: 220px;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    pointer-events: none; /* 클릭 통과 */
+}
+
+.my-area-label {
+    width: 300px;
+    height: 80px;
+    background-color: #243505;
+    /* 사선 모양 자르기 */
+    clip-path: polygon(0 0, 80% 0, 70% 100%, 0% 100%);
+    display: flex;
+    align-items: center;
+    padding-left: 100px;
+    pointer-events: auto; /* 클릭 가능 복구 */
+}
+.my-area-label span {
+    color: #f7ffeb;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.my-rank-badge {
+    position: absolute;
+    top: -16px;
+    left: 16px;
+    width: 60px;
+    height: 60px;
+    background-color: #f5fee9;
+    border-radius: 50%;
+    border: 4px solid #243505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #233307;
+    pointer-events: auto;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* --- 하단 메뉴바 --- */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 230px;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.nav-background {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    background-color: #697c47;
+    pointer-events: auto;
+}
+
+.nav-icons {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 24px;
+    pointer-events: auto;
+}
+
+.icon-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 28px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.icon-btn:hover { transform: scale(1.05); }
+
+.icon-img { width: 32px; height: 32px; object-fit: contain; margin-bottom: 4px; }
+.icon-img.icon-large { width: 56px; height: 56px; }
+
+/* 이미지 필터 효과 */
+.white-filter { filter: brightness(0) invert(1); } /* 흰색으로 변경 */
+.shadow-filter { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.25)); }
+
+.icon-btn span {
+    color: #f5fee9;
+    font-size: 10px;
+    font-style: italic;
+}
+.icon-btn span.bold-text {
+    color: #34421b;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* --- 홈 버튼 --- */
+.home-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+    width: 130px;
+    height: 130px;
+    pointer-events: auto;
+}
+
+.home-circle {
+    width: 100%;
+    height: 100%;
+    background-color: #38471d;
+    border-radius: 50%;
+    border: 4px solid #8ba363;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    transition: background-color 0.2s;
+}
+.home-circle:hover { background-color: #2f3b18; }
+
+.home-circle .icon-img { width: 48px; height: 48px; }
+.home-text {
+    color: #f5fee9;
+    font-size: 20px;
+    font-weight: 500;
+    font-style: italic;
+}

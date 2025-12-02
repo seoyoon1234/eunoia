@@ -1,0 +1,364 @@
+/* --- 기본 설정 --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #111827;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* 배경 스크롤 방지 */
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- 모바일 프레임 (반응형 크기 적용) --- */
+.mobile-frame {
+    width: 100%;           /* 화면 너비에 맞춤 */
+    max-width: 412px;      /* 최대 너비 제한 */
+    height: 90vh;          /* 화면 높이의 90% */
+    max-height: 917px;
+    background-color: #fbffeb;
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;      /* 내부 요소 튀어나옴 방지 */
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- 1. 헤더 --- */
+.top-header {
+    width: 100%;
+    height: 49px;
+    background-color: #697c47;
+    flex-shrink: 0;
+}
+
+/* --- 2. 네비게이션 탭 --- */
+.nav-tabs {
+    display: flex;
+    width: 100%;
+    height: 102px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+}
+
+.tab-item {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.tab-item.active {
+    background-color: #fbffeb; /* 활성 탭 배경 */
+    border-bottom: 2px solid #fbffeb;
+}
+.tab-item.active span { color: #273709; }
+
+.tab-item.inactive {
+    background-color: #333c20; /* 비활성 탭 배경 */
+    color: white;
+    transition: background-color 0.2s;
+}
+.tab-item.inactive:hover { background-color: #2f3b18; }
+
+/* --- 3. 지도 영역 --- */
+.map-area {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    background-color: #fbffeb;
+}
+
+.map-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.map-img {
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+    object-fit: cover;
+    object-position: top;
+}
+
+.map-placeholder {
+    display: none; /* 기본 숨김 */
+    width: 100%;
+    height: 100%;
+    background-color: #e0e0e0;
+    color: #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 마커 스타일 */
+.marker-container {
+    position: absolute;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* 마커 위치 지정 */
+.marker-container.seoul { top: 140px; left: 90px; }
+.marker-container.busan { top: 430px; left: 305px; }
+
+.marker-icon-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s;
+}
+.marker-container:hover .marker-icon-box {
+    transform: scale(1.1);
+}
+
+.marker-img {
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+.seoul .marker-img { width: 48px; height: 48px; }
+.busan .marker-img { width: 40px; height: 40px; }
+
+/* 마커 아래 깜빡이는 점 애니메이션 */
+@keyframes pulse-ring {
+    0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(56, 71, 29, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(56, 71, 29, 0); }
+    100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(56, 71, 29, 0); }
+}
+
+.pulse-dot {
+    width: 12px;
+    height: 12px;
+    background-color: #333c20;
+    border-radius: 50%;
+    margin-top: 4px;
+    animation: pulse-ring 2s infinite;
+}
+.pulse-dot.small { width: 10px; height: 10px; }
+
+/* --- 4. 하단 푸터 --- */
+.bottom-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 230px;
+    z-index: 30;
+    pointer-events: none; /* 클릭 통과 */
+}
+
+/* Seoul 배너 */
+.seoul-banner {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    width: 280px;
+    height: 100px;
+    background-color: #243505;
+    /* 사각형 오른쪽 아래를 사선으로 자름 */
+    clip-path: polygon(0 0, 85% 0, 70% 100%, 0% 100%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding-left: 40px;
+    pointer-events: auto; /* 클릭 가능 */
+}
+.seoul-banner span {
+    color: #FDFEF8;
+    font-size: 36px;
+    font-weight: 400;
+}
+
+.footer-bg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    background-color: #697c47;
+    pointer-events: auto;
+}
+
+.nav-icons {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 24px;
+    pointer-events: auto;
+    box-sizing: border-box;
+}
+
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-right: 28px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.nav-link:hover { transform: scale(1.05); }
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon { width: 32px; height: 32px; object-fit: contain; }
+
+/* 텍스트 스타일 */
+.nav-link span {
+    font-size: 10px;
+    color: #f5fee9;
+    font-style: italic;
+    font-weight: 500;
+}
+.nav-link .bold-text {
+    font-weight: 700;
+    text-align: center;
+    color: #34421b; /* 짙은 녹색 */
+    line-height: 1.2;
+    position: relative;
+    top: -4px;
+}
+
+/* 이미지 필터 효과 */
+.white-filter { filter: brightness(0) invert(1); }
+.shadow-filter { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.25)); }
+.green-filter { filter: invert(50%) sepia(23%) saturate(1067%) hue-rotate(49deg) brightness(93%) contrast(87%); }
+
+/* 홈 버튼 */
+.home-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+    width: 130px;
+    height: 130px;
+    pointer-events: auto;
+}
+
+.home-circle {
+    width: 100%;
+    height: 100%;
+    background-color: #38471d;
+    border-radius: 50%;
+    border: 4px solid #8ba363;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    transition: background-color 0.2s;
+}
+.home-circle:hover { background-color: #2f3b18; }
+.home-circle .nav-icon { width: 48px; height: 48px; margin-bottom: 4px; }
+.home-text { font-size: 20px; font-style: italic; font-weight: 500; color: #f5fee9; }
+
+/* --- 5. 모달 (팝업창) --- */
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+.hidden { display: none; }
+
+.modal-window {
+    background-color: #FDFEF8;
+    width: 320px;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: scale(0.95);
+    opacity: 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+/* 모달 등장 애니메이션 클래스 */
+.modal-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    color: #9ca3af;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.close-btn:hover { color: #1f2937; }
+
+.modal-body { text-align: center; margin-top: 8px; }
+
+.modal-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    background-color: #fbffeb;
+    border-radius: 50%;
+    margin: 0 auto 16px auto;
+    border: 2px solid #697c47;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-icon { width: 36px; height: 32px; }
+
+.region-title { font-size: 24px; font-weight: 700; color: #243505; margin-bottom: 4px; }
+.sub-text { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+
+.stats-container { display: flex; flex-direction: column; gap: 16px; }
+
+.stat-box {
+    background-color: #fbffeb;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(105, 124, 71, 0.3);
+}
+.stat-box.small { background-color: #f9fafb; border: none; flex: 1; padding: 12px; }
+
+.stat-row { display: flex; gap: 16px; }
+.stat-label { font-size: 12px; color: #6b7280; text-transform: uppercase; margin-bottom: 4px; }
+.stat-value { font-weight: 700; }
+.stat-value.big { font-size: 30px; color: #333c20; }
+.stat-value.green { font-size: 20px; color: #697c47; }
+.stat-value.red { font-size: 20px; color: #ef4444; }
+
+.confirm-btn {
+    width: 100%;
+    margin-top: 24px;
+    background-color: #333c20;
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.2s;
+}
+.confirm-btn:hover { background-color: #243505; }

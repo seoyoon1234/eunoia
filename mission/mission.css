@@ -1,0 +1,383 @@
+/* --- 기본 설정 --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #111827;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* 배경 스크롤 방지 */
+}
+
+/* --- 모바일 프레임 (수정됨) --- */
+.mobile-frame {
+    width: 100%;           /* 수정: 화면 너비에 맞게 유동적으로 조절 */
+    max-width: 412px;      /* 수정: 최대 너비는 412px로 제한 */
+    height: 90vh;          /* 화면 높이의 90% */
+    max-height: 917px;     /* 최대 높이 제한 */
+    background-color: #FDFEF8; 
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- 1. 헤더 --- */
+.top-header {
+    width: 100%;
+    background-color: #526330;
+    padding: 24px 24px 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #FDFEF8;
+    z-index: 20;
+    flex-shrink: 0;
+    box-sizing: border-box; /* 패딩 포함 크기 계산 */
+}
+
+.top-header h1 {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.point-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #333c20;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #728156;
+}
+
+.pts-label { font-size: 12px; color: #a0cfa0; }
+.pts-value { font-weight: 700; font-size: 18px; }
+
+/* --- 2. 달력 영역 --- */
+.calendar-section {
+    background-color: #333c20;
+    width: 100%;
+    padding: 0 16px 8px 16px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.month-display {
+    background-color: #FDFEF8;
+    color: black;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.week-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    color: #FDFEF8;
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.dates-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+/* 날짜 아이템 스타일 */
+.date-item {
+    width: 100%; /* 부모 그리드에 맞춤 */
+    aspect-ratio: 1; /* 정사각형 비율 유지 */
+    max-width: 40px; /* 너무 커지지 않게 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+.date-item.today {
+    background-color: #243505;
+    color: #FDFEF8;
+    border: 2px solid #697c47;
+    font-weight: 700;
+    position: relative;
+}
+
+.date-item.normal {
+    background-color: #FDFEF8;
+    color: #333c20;
+}
+
+.today-dot {
+    position: absolute;
+    bottom: -4px;
+    width: 6px;
+    height: 6px;
+    background-color: #a0cfa0;
+    border-radius: 50%;
+}
+.hidden { display: none; }
+
+/* 달력 확장 애니메이션 */
+.full-calendar {
+    border-top: 1px solid rgba(105, 124, 71, 0.5);
+    margin-top: 8px;
+    padding: 8px 0;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.full-calendar.expanded {
+    max-height: 400px;
+    opacity: 1;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 12px 4px;
+    color: rgba(253, 254, 248, 0.9);
+    font-size: 14px;
+}
+.calendar-grid .faded { color: rgba(253, 254, 248, 0.3); }
+
+.expand-btn {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+    padding-bottom: 4px;
+    cursor: pointer;
+    color: #FDFEF8;
+}
+
+#calendar-arrow { transition: transform 0.3s ease; }
+#calendar-arrow.rotate { transform: rotate(180deg); }
+
+/* --- 3. 미션 리스트 --- */
+.content-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 20px 220px 20px; 
+    background-color: #FDFEF8;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    box-sizing: border-box;
+}
+.content-area::-webkit-scrollbar { display: none; }
+
+.add-mission-card {
+    background-color: #CDE89D;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.add-mission-card span { font-size: 20px; font-weight: 500; color: #243505; }
+
+.add-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #243505;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+.add-btn:hover { background-color: #333c20; }
+
+.mission-list { display: flex; flex-direction: column; gap: 16px; }
+
+/* 미션 아이템 스타일 */
+.mission-item {
+    width: 100%;
+    height: 100px;
+    background-color: #556B2F;
+    border-radius: 20px;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.mission-text {
+    color: #FDFEF8;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.check-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #FDFEF8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s;
+    flex-shrink: 0;
+}
+
+.check-icon {
+    width: 32px;
+    height: 32px;
+    color: #556B2F;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s;
+}
+
+/* 미션 완료 상태 스타일 */
+.mission-item.completed {
+    background-color: #435525;
+    opacity: 0.9;
+}
+.mission-item.completed .mission-text {
+    text-decoration: line-through;
+    color: rgba(253, 254, 248, 0.8);
+    text-decoration-color: rgba(253, 254, 248, 0.5);
+}
+.check-btn.checked { background-color: #243505; }
+.check-icon.visible {
+    opacity: 1;
+    transform: scale(1);
+    color: #FDFEF8;
+}
+
+/* --- 4. 하단 네비게이션 --- */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 230px;
+    z-index: 30;
+    pointer-events: none;
+    overflow: hidden; /* 삐져나감 방지 */
+    border-radius: 0 0 40px 40px; /* 프레임 곡률 맞춤 */
+}
+
+.nav-bg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    background-color: #697c47;
+    pointer-events: auto;
+}
+
+.nav-items {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 24px;
+    pointer-events: auto;
+    box-sizing: border-box;
+}
+
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-right: 28px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    flex-shrink: 0; /* 공간 부족해도 찌그러짐 방지 */
+}
+.nav-link:hover { transform: scale(1.05); }
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon { width: 32px; height: 32px; object-fit: contain; }
+.nav-icon.icon-large { width: 56px; height: 56px; }
+
+.nav-link span {
+    font-size: 10px;
+    color: #f5fee9;
+    font-style: italic;
+    font-weight: 500;
+}
+.nav-link span.bold-text {
+    font-weight: 700;
+    text-align: center;
+}
+.nav-link span.dark-text { color: #34421b; }
+
+/* 필터 효과 */
+.white-filter { filter: brightness(0) invert(1); }
+.shadow-filter { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.25)); }
+
+/* 홈 버튼 */
+.home-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+    width: 130px;
+    height: 130px;
+    pointer-events: auto;
+    text-decoration: none;
+}
+
+.home-circle {
+    width: 100%;
+    height: 100%;
+    background-color: #38471d;
+    border-radius: 50%;
+    border: 4px solid #8ba363;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    transition: background-color 0.2s;
+    box-sizing: border-box;
+}
+.home-circle:hover { background-color: #2f3b18; }
+.home-circle .nav-icon { width: 48px; height: 48px; margin-bottom: 4px; }
+.home-text { font-size: 20px; font-style: italic; font-weight: 500; color: #f5fee9; }

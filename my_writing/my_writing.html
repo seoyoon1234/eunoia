@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Writing App</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 기본 스타일 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #e0e0e0;
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            max-height: 850px;
+            background-color: #FDFDF5;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* 메인 헤더 */
+        header {
+            background-color: #6B8E4E;
+            height: 60px;
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            padding: 0 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .back-btn {
+            font-size: 24px;
+            cursor: pointer;
+            width: 24px;
+            text-align: left;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: right;
+            flex-grow: 1;
+        }
+        
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 120px;
+        }
+
+        main::-webkit-scrollbar {
+            width: 0px; 
+        }
+
+        /* 게시글 카드 스타일 */
+        .post-card {
+            position: relative;
+            margin-top: 50px; 
+            margin-bottom: 25px;
+        }
+
+        .card-box {
+            background: white;
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-height: 150px; 
+            overflow: hidden;
+        }
+
+        .post-title-main {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .post-date {
+            color: #888;
+            font-size: 12px;
+            font-style: italic;
+            margin-bottom: 10px;
+            margin-top: 15px; 
+        }
+
+        .post-content {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #333;
+            max-height: 7.5em; /* 5줄 제한 */
+            overflow: hidden;
+            margin-bottom: 10px;
+            word-break: keep-all;
+        }
+
+        .read-more {
+            text-align: right;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #666;
+            text-decoration: none;
+            display: none;
+        }
+
+        .read-more hr {
+            width: 70px;
+            margin-left: auto;
+            border: 0;
+            border-top: 1px solid #999;
+            margin-top: 2px;
+        }
+
+        .profile-section {
+            position: absolute;
+            top: -25px;
+            right: 15px;
+            display: flex;
+            align-items: center;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .profile-badge {
+            background-color: #EEF5E6;
+            border-radius: 15px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            font-style: italic;
+            margin-right: -10px;
+            z-index: 1;
+        }
+
+        .profile-img {
+            width: 50px;
+            height: 50px;
+            background-color: #FFF;
+            border: 1px solid #333;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            z-index: 2;
+        }
+        
+        .profile-img i {
+            font-size: 30px;
+            color: #ccc;
+        }
+
+        /* 하단 내비게이션 바 및 홈 버튼 */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background-color: #6B8E4E;
+            display: flex;
+            align-items: center;
+            padding-right: 100px;
+            z-index: 9;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .home-btn-wrapper {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 90px;
+            height: 90px;
+            background-color: #4A5D23;
+            border-radius: 50%;
+            border: 8px solid #6B8E4E;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .home-btn-wrapper i {
+            font-size: 40px;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .home-btn-wrapper span {
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* 상세 게시글 뷰 */
+        #fullPostView {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            max-height: 850px;
+            background-color: #FDFDF5;
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        #fullPostView.show {
+            display: flex;
+        }
+
+        /* 📌 수정된 CSS: 상세 보기 헤더 정렬 */
+        #fullPostView header {
+            background-color: #6B8E4E;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            color: white;
+            justify-content: space-between; 
+        }
+
+        #fullPostView header h2 {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            margin: 0; 
+            padding: 0;
+            flex-grow: 1; 
+            text-align: right; /* 제목 오른쪽 정렬 */
+            padding-left: 20px; 
+        }
+
+        #fullPostContent {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        #fullPostContent .post-date {
+            font-style: normal;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            margin-top: 0; 
+        }
+
+        #fullPostContent .post-content {
+            max-height: none;
+            overflow: visible;
+            margin-top: 15px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            white-space: pre-wrap;
+        }
+
+        /* 수정 버튼 스타일 */
+        .edit-btn-wrapper {
+            position: fixed;
+            bottom: 20px; 
+            right: 50%;
+            transform: translateX(160px);
+            width: 60px;
+            height: 60px;
+            background-color: #4A5D23;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            cursor: pointer;
+            z-index: 101; 
+        }
+
+        .edit-btn-wrapper i {
+            font-size: 28px;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="appContainer">
+        <header>
+            <div class="back-btn" onclick="goBack()">
+                <i class="fa-solid fa-arrow-left"></i>
+            </div>
+            <div class="page-title" onclick="refreshPage()">
+                my writing
+            </div>
+        </header>
+
+        <main id="mainContent">
+            <article class="post-card">
+                <div class="profile-section" onclick="goToMyPage()">
+                    <div class="profile-badge">me</div>
+                    <div class="profile-img">
+                        <i class="fa-solid fa-user"></i> 
+                    </div>
+                </div>
+                <div class="card-box">
+                    <div class="post-date">2025년 11월 20일 오후 7:31</div>
+                    <div class="post-title-main">행복한 자리 양보</div>
+                    <div class="post-content" data-post-id="1" data-post-title="행복한 자리 양보">
+                        오늘 지하철에서 힘들어 보이는 어르신이 계셔서 주변 사람들과 함께 자연스럽게 자리 양보를 했음!! 어르신이 고맙다고 웃으며 인사해 주셔서 기분이 좋았당! ㅎ~ㅎ
+                        <br><br>내용이 길 때 테스트를 위한 추가 텍스트입니다. 이 텍스트는 박스 크기 제한 때문에 잘리거나 '자세히 보기' 버튼을 통해 전체를 볼 수 있게 됩니다.
+                        <br>이것은 6번째 줄입니다. 이 줄은 잘려야 합니다.
+                    </div>
+                    <div class="read-more" onclick="showFullPost('1')"> 
+                        <span>자세히 보기</span>
+                        <hr>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post-card">
+                <div class="profile-section" onclick="goToMyPage()">
+                    <div class="profile-badge">me</div>
+                    <div class="profile-img">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+                <div class="card-box">
+                    <div class="post-date">2025년 11월 19일 오전 10:00</div>
+                    <div class="post-title-main">맑은 날의 산책</div>
+                    <div class="post-content" data-post-id="2" data-post-title="맑은 날의 산책">
+                        오늘은 날씨가 참 좋았어. 오랜만에 공원에 나가 산책을 했는데, 맑은 공기를 마시니 기분까지 상쾌해지는 느낌이야. 작은 행복이 이런 것 아닐까.
+                    </div>
+                    <div class="read-more" onclick="showFullPost('2')">
+                        <span>자세히 보기</span>
+                        <hr>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="post-card">
+                <div class="profile-section" onclick="goToMyPage()">
+                    <div class="profile-badge">me</div>
+                    <div class="profile-img">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+                <div class="card-box">
+                    <div class="post-date">2025년 11월 18일 오후 3:45</div>
+                    <div class="post-title-main">새로운 취미</div>
+                    <div class="post-content" data-post-id="3" data-post-title="새로운 취미">
+                        새로운 취미를 시작했다. 뜨개질인데 생각보다 어렵지만, 한 코 한 코 완성해나가는 재미가 쏠쏠하다. 예쁜 목도리를 완성해서 선물하고 싶다.
+                        <br><br>새로운 취미를 시작했다. 뜨개질인데 생각보다 어렵지만, 한 코 한 코 완성해나가는 재미가 쏠쏠하다. 예쁜 목도리를 완성해서 선물하고 싶다.
+                    </div>
+                    <div class="read-more" onclick="showFullPost('3')">
+                        <span>자세히 보기</span>
+                        <hr>
+                    </div>
+                </div>
+            </article>
+            
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="goToPage('../page1.html')">
+                <i class="fa-regular fa-pen-to-square"></i>
+                <span>writing</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('../map/map.html')">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>regional<br>groups</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('../mission/mission.html')">
+                <i class="fa-solid fa-list-check"></i>
+                <span>mission</span>
+            </div>
+        </nav>
+
+        <div class="home-btn-wrapper" onclick="goToPage('../main/main.html')">
+            <i class="fa-solid fa-house"></i>
+            <span>home</span>
+        </div>
+    </div>
+
+    <div id="fullPostView">
+        <header>
+            <div class="back-btn" onclick="hideFullPost()">
+                <i class="fa-solid fa-arrow-left"></i>
+            </div>
+            <h2 id="fullPostTitle"></h2> 
+        </header>
+        <div id="fullPostContent">
+        </div>
+        
+        <div class="edit-btn-wrapper" onclick="editPost()">
+            <i class="fa-solid fa-pencil"></i>
+        </div>
+    </div>
+
+    <script>
+        // 전역 변수: 현재 상세 보기 중인 게시글 정보 저장
+        let currentPostId = null; 
+        let currentPostTitle = null;
+        let currentPostContent = null; 
+
+        const appContainer = document.getElementById('appContainer');
+        const fullPostView = document.getElementById('fullPostView');
+
+        // 페이지 이동 범용 함수
+        function goToPage(url) {
+            window.location.href = url;
+        }
+
+        function goToMyPage() {
+            goToPage('mypage.html'); 
+        }
+
+        function goBack() {
+            if (fullPostView.classList.contains('show')) {
+                hideFullPost();
+            } else if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                goToPage('home.html'); 
+            }
+        }
+
+        function refreshPage() {
+            location.reload();
+        }
+
+        // 📌 수정 함수: 게시글 정보를 URL에 담아 수정 페이지로 이동
+        function editPost() {
+            if (currentPostId && currentPostTitle && currentPostContent) {
+                // 텍스트 내용만 추출하여 HTML 태그와 불필요한 공백을 정리합니다.
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = currentPostContent;
+                let plainContent = tempDiv.textContent.replace(/(\n\s*)+\n/g, '\n\n').trim();
+
+                const urlParams = new URLSearchParams();
+                urlParams.append('id', currentPostId);
+                urlParams.append('title', currentPostTitle);
+                urlParams.append('content', plainContent);
+
+                // 'edit.html'로 이동하며 게시글 데이터를 전달합니다.
+                goToPage(`edit.html?${urlParams.toString()}`);
+            } else {
+                alert("수정할 게시글 정보가 없습니다.");
+            }
+        }
+
+        // 상세 게시글 보기 함수
+        function showFullPost(postId) {
+            currentPostId = postId; 
+            
+            const fullPostTitle = document.getElementById('fullPostTitle');
+            const fullPostContentDiv = document.getElementById('fullPostContent');
+            
+            const originalPostContent = document.querySelector(`.post-content[data-post-id="${postId}"]`);
+            const originalPostCard = originalPostContent.closest('.post-card');
+            const dateElement = originalPostCard.querySelector('.post-date');
+            
+            const postTitle = originalPostContent.getAttribute('data-post-title') || "게시글 상세";
+
+            if (!originalPostContent) {
+                alert("게시글을 찾을 수 없습니다.");
+                return;
+            }
+
+            // 전역 변수에 제목과 전체 내용 저장 (수정 버튼이 사용하기 위함)
+            currentPostTitle = postTitle;
+            currentPostContent = originalPostContent.innerHTML;
+
+            fullPostTitle.textContent = postTitle; 
+
+            // 상세 페이지에 날짜와 본문 표시
+            const contentHTML = `
+                <div class="post-date">${dateElement.textContent}</div>
+                <div class="post-content">${originalPostContent.innerHTML}</div>
+            `;
+
+            fullPostContentDiv.innerHTML = contentHTML;
+            fullPostView.classList.add('show');
+            
+            appContainer.style.display = 'none';
+        }
+
+        // 상세 게시글 뷰 숨기기
+        function hideFullPost() {
+            // 전역 변수 초기화
+            currentPostId = null; 
+            currentPostTitle = null; 
+            currentPostContent = null; 
+
+            fullPostView.classList.remove('show');
+            
+            appContainer.style.display = 'flex';
+        }
+
+        // DOM 로딩 후 실행: '자세히 보기' 버튼 필요 여부 확인
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.post-card').forEach(card => {
+                const content = card.querySelector('.post-content');
+                const readMore = card.querySelector('.read-more');
+                
+                // 내용 길이가 max-height보다 길면 '자세히 보기' 표시
+                if (content.scrollHeight > content.clientHeight) { 
+                    readMore.style.display = 'block';
+                } else {
+                    readMore.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

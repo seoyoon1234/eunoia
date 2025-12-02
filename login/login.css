@@ -1,0 +1,357 @@
+
+    @import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0px;
+  height: 100%;
+}
+/* a blue color as a generic focus style */
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
+}
+a {
+  text-decoration: none;
+}
+.log-in {
+  background-color: #fafff1;
+  width: 100%;
+  min-width: 412px;
+  min-height: 917px;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-in .text-wrapper {
+  margin-left: 98px;
+  width: 209px;
+  height: 48px;
+  margin-top: 113px;
+  font-family: "Inter-BoldItalic", Helvetica;
+  font-weight: 700;
+  font-style: italic;
+  color: #243505;
+  font-size: 40px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.log-in .ID {
+  width: 373px;
+  height: 86px;
+  margin-top: 62px;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-in .div {
+  width: 126px;
+  height: 23px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #0f1d04;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.log-in .rectangle {
+  margin-left: 42px;
+  width: 329px;
+  height: 63px;
+  background-color: #fffef5;
+  border-radius: 30px;
+  border: 1px solid;
+  border-color: #27450c;
+}
+
+.log-in .password {
+  margin-left: 23px;
+  width: 350px;
+  height: 86px;
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-in .rectangle-2 {
+  margin-left: 19px;
+  width: 329px;
+  height: 63px;
+  background-color: #fffef5;
+  border-radius: 30px;
+  border: 1px solid;
+  border-color: #27460c;
+}
+
+.log-in .log-in-btn {
+  margin-left: 108px;
+  width: 198px;
+  height: 53px;
+  position: relative;
+  margin-top: 161px;
+}
+
+.log-in .rectangle-3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 196px;
+  height: 53px;
+  background-color: #36500d;
+  border-radius: 30px;
+}
+
+.log-in .text-wrapper-2 {
+  position: absolute;
+  top: 14px;
+  left: 36px;
+  width: 124px;
+  font-family: "Inter-ExtraBold", Helvetica;
+  font-weight: 800;
+  color: #fbffec;
+  font-size: 21px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.log-in .sign-up-btn {
+  margin-left: 144px;
+  width: 126px;
+  margin-top: 47px;
+  display: flex;
+}
+
+.log-in .text-wrapper-3 {
+  width: 124px;
+  height: 24px;
+  font-family: "Inter-ExtraBold", Helvetica;
+  font-weight: 800;
+  color: #768e4f;
+  font-size: 21px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+/* Inject original CSS code from globals.css and styleguide.css here */
+
+.log-in {
+  background-color: #fafff1;
+  width: 100%;
+  min-width: 412px;
+  min-height: 917px;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-in .text-wrapper {
+  margin-left: 98px;
+  width: 209px;
+  height: 48px;
+  margin-top: 113px;
+  font-family: "Inter-BoldItalic", Helvetica;
+  font-weight: 700;
+  font-style: italic;
+  color: #243505;
+  font-size: 40px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.log-in .login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.log-in .ID {
+  width: 373px;
+  height: 86px;
+  margin-top: 62px;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-in .div {
+  width: 126px;
+  height: 23px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #0f1d04;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.log-in .rectangle {
+  margin-left: 42px;
+  width: 329px;
+  height: 63px;
+  background-color: #fffef5;
+  border-radius: 30px;
+  border: 1px solid;
+  border-color: #27450c;
+  padding: 0 20px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #0f1d04;
+  font-size: 15px;
+  outline: none;
+}
+
+.log-in .rectangle:focus {
+  border-color: #243505;
+  border-width: 2px;
+}
+
+.log-in .password {
+  margin-left: 23px;
+  width: 350px;
+  height: 86px;
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-in .rectangle-2 {
+  margin-left: 19px;
+  width: 329px;
+  height: 63px;
+  background-color: #fffef5;
+  border-radius: 30px;
+  border: 1px solid;
+  border-color: #27460c;
+  padding: 0 20px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #0f1d04;
+  font-size: 15px;
+  outline: none;
+}
+
+.log-in .rectangle-2:focus {
+  border-color: #243505;
+  border-width: 2px;
+}
+
+.log-in .log-in-btn {
+  margin-left: 108px;
+  width: 196px;
+  height: 53px;
+  position: relative;
+  margin-top: 161px;
+  background-color: #36500d;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.log-in .log-in-btn:hover {
+  background-color: #2a3f0a;
+}
+
+.log-in .log-in-btn:active {
+  background-color: #1f2e07;
+}
+
+.log-in .text-wrapper-2 {
+  width: 124px;
+  font-family: "Inter-ExtraBold", Helvetica;
+  font-weight: 800;
+  color: #fbffec;
+  font-size: 21px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.log-in .sign-up-btn {
+  margin-left: 144px;
+  width: 126px;
+  margin-top: 47px;
+  display: flex;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.log-in .sign-up-btn:hover .text-wrapper-3 {
+  color: #5a6d3d;
+}
+
+.log-in .sign-up-btn:active .text-wrapper-3 {
+  color: #4a5a30;
+}
+
+.log-in .text-wrapper-3 {
+  width: 124px;
+  height: 24px;
+  font-family: "Inter-ExtraBold", Helvetica;
+  font-weight: 800;
+  color: #768e4f;
+  font-size: 21px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+:root {
+  --apple-com-segoe-UI-regular-font-family: "Segoe UI", Helvetica;
+  --apple-com-segoe-UI-regular-font-weight: 400;
+  --apple-com-segoe-UI-regular-font-size: 17px;
+  --apple-com-segoe-UI-regular-letter-spacing: 0px;
+  --apple-com-segoe-UI-regular-line-height: 36px;
+  --apple-com-segoe-UI-regular-font-style: normal;
+  --apple-com-segoe-UI-regular-underline-font-family: "Segoe UI", Helvetica;
+  --apple-com-segoe-UI-regular-underline-font-weight: 400;
+  --apple-com-segoe-UI-regular-underline-font-size: 12px;
+  --apple-com-segoe-UI-regular-underline-letter-spacing: -0.11999999731779099px;
+  --apple-com-segoe-UI-regular-underline-line-height: 16px;
+  --apple-com-segoe-UI-regular-underline-font-style: normal;
+  --apple-com-segoe-UI-semibold-font-family: "Segoe UI", Helvetica;
+  --apple-com-segoe-UI-semibold-font-weight: 400;
+  --apple-com-segoe-UI-semibold-font-size: 14px;
+  --apple-com-segoe-UI-semibold-letter-spacing: -0.2240000069141388px;
+  --apple-com-segoe-UI-semibold-line-height: 18px;
+  --apple-com-segoe-UI-semibold-font-style: normal;
+  --apple-com-semantic-heading-2-font-family: "Arial", Helvetica;
+  --apple-com-semantic-heading-2-font-weight: 700;
+  --apple-com-semantic-heading-2-font-size: 43.29999923706055px;
+  --apple-com-semantic-heading-2-letter-spacing: -0.09600000083446503px;
+  --apple-com-semantic-heading-2-line-height: 52.0099983215332px;
+  --apple-com-semantic-heading-2-font-style: normal;
+  --apple-com-semantic-heading-3-font-family: "Segoe UI", Helvetica;
+  --apple-com-semantic-heading-3-font-weight: 400;
+  --apple-com-semantic-heading-3-font-size: 12px;
+  --apple-com-semantic-heading-3-letter-spacing: -0.11999999731779099px;
+  --apple-com-semantic-heading-3-line-height: 16px;
+  --apple-com-semantic-heading-3-font-style: normal;
+  --apple-com-semantic-item-font-family: "Segoe UI", Helvetica;
+  --apple-com-semantic-item-font-weight: 400;
+  --apple-com-semantic-item-font-size: 12px;
+  --apple-com-semantic-item-letter-spacing: -0.11999999731779099px;
+  --apple-com-semantic-item-line-height: 16px;
+  --apple-com-semantic-item-font-style: normal;
+  --apple-com-arial-narrow-font-family: "Arial", Helvetica;
+  --apple-com-arial-narrow-font-weight: 400;
+  --apple-com-arial-narrow-font-size: 19px;
+  --apple-com-arial-narrow-letter-spacing: 0.2280000001192093px;
+  --apple-com-arial-narrow-line-height: 23px;
+  --apple-com-arial-narrow-font-style: normal;
+}
+
+

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>메인화면 1-1 (슬라이드 가운데 정렬)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="search_box.css">
+</head>
+<body>
+    
+    <div id="login-modal" class="modal-hidden">
+        <div class="modal-content">
+            <p>서비스 이용을 위해 **로그인이 필요합니다.**</p>
+            <div class="modal-buttons">
+                <button id="modal-confirm-btn" class="modal-btn confirm">확인</button>
+                <button id="modal-cancel-btn" class="modal-btn cancel">돌아가기</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container">
+        
+        <header id="main-header">
+            <h1>Hello!</h1>
+            <button id="menu-toggle-btn" aria-label="메뉴 열기">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <div id="slide-container">
+            <div id="swiper-wrapper" class="swiper-wrapper">
+                
+                <div class="slide-card card-temperature">
+                    <div class="user-area-label">user area</div>
+                    <div class="temperature">67°</div>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: 67%;"></div></div>
+                </div>
+
+                <div class="slide-card card-level">
+                    <div class="user-area-label">user area</div>
+                    <div class="level-info">Lv.17 nick name</div>
+                    <div class="points">p.900</div>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: 90%;"></div></div>
+                </div>
+            </div>
+            <div id="swiper-pagination" class="swiper-pagination">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+
+        <main id="content-scroll-area">
+            <div class="top-content-row">
+                <div class="content-box half-width">whole post</div>
+                <div class="content-box half-width">save</div>
+            </div>
+            <div class="content-box full-width">my writing</div>
+            <div class="content-spacer"></div>
+        </main>
+        
+        <nav id="bottom-nav">
+            <a href="http://127.0.0.1:5500/my_writing/my_writing.html" class="nav-item" data-name="writing">
+                <img src="writing.png" alt="Writing" />
+                <span class="nav-text">writing</span>
+            </a>
+            <a href="#" class="nav-item" data-name="regional-groups">
+                <img src="map.png" alt="Regional Groups" />
+                <span class="nav-text">regional groups</span>
+            </a>
+            <a href="#" class="nav-item" data-name="mission">
+                <img src="reading glasses.png" alt="Mission" />
+                <span class="nav-text">mission</span>
+            </a>
+            <button id="search-fab" class="nav-item active-nav-item" data-name="search" aria-label="검색">
+                <img src="Write a post.png" alt="Search" />
+                <span class="nav-text">search</span>
+            </button>
+        </nav>
+
+        <aside id="side-drawer">
+            <div class="drawer-header">
+                <div class="profile-area">
+                    <div class="profile-image"></div>
+                </div>
+                <button id="drawer-close-btn" aria-label="메뉴 닫기">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="menu-items">
+                <a href="#" class="menu-item">profile</a>
+                <a href="#" class="menu-item">friend</a>
+                <a href="#" class="menu-item">set-up</a>
+                <a href="#" class="menu-item">like post</a>
+                <a href="#" class="menu-item">logout</a>
+            </div>
+        </aside>
+
+        <div id="overlay"></div>
+    </div>
+    
+    <script src="search_box.js"></script>
+</body>
+</html>

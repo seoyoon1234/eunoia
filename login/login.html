@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <title>로그인 - 앱</title>
+    <!-- Inter 폰트 사용: 원본 디자인의 스타일(이탤릭, 굵은 글씨) 반영 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,700;0,800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind 사용자 정의 설정 및 스페이싱 정의
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'app-bg': '#fafff1',       // 앱 배경색 (412x917 영역)
+                        'dark-green': '#243505',   // 제목/진한 텍스트
+                        'input-bg': '#fffef5',     // 입력 필드 배경
+                        'border-green': '#27450c', // 입력 필드 테두리
+                        'button-bg': '#36500d',    // 로그인 버튼 배경
+                        'button-text': '#fbffec',  // 로그인 버튼 텍스트
+                        'signup-link': '#768e4f',  // 회원가입 링크
+                        'text-primary': '#0f1d04', // 일반 텍스트 색상
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    // 원본 CSS 마진/패딩 값을 px 단위로 정확히 재현하기 위해 커스텀 스페이싱 정의
+                    spacing: {
+                        '113': '113px', '62': '62px', '26': '26px', 
+                        '329': '329px', '198': '198px', '53': '53px', '47': '47px', 
+                        '161': '161px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 브라우저 전체 배경 및 중앙 정렬 */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; 
+            background-color: white; 
+        }
+
+        /* 메인 앱 컨테이너 */
+        .log-in {
+            width: 412px;
+            min-height: 917px;
+            max-width: 100%; 
+            min-width: 320px; 
+            background-color: #fafff1; 
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); 
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            align-items: center; /* 전체 콘텐츠를 수평 중앙으로 정렬 */
+        }
+
+        /* 제목 스타일 */
+        .title-style {
+            font-family: 'Inter', sans-serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 40px; 
+            color: #243505;
+        }
+        
+        /* 입력 필드 스타일 */
+        .input-style {
+            height: 63px; 
+            padding-left: 20px;
+            padding-right: 20px;
+            font-size: 15px;
+            color: #0f1d04;
+            outline: none;
+            transition: border-color 0.15s, border-width 0.15s;
+        }
+        .input-style:focus {
+            border-width: 2px;
+            border-color: #243505;
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+    <!-- 앱 화면 컨테이너 (412x917) -->
+    <main class="log-in"> 
+        <!-- Log - in Title (상단 마진은 유지하고, 수평 정렬은 중앙으로) -->
+        <h1 class="title-style pt-113 mb-0" style="width: 209px;">
+            Log - in
+        </h1>
+
+        <!-- Login Form: main.html로 이동하도록 action 설정 -->
+        <form id="login-form" action="http://127.0.0.1:5500/main/main.html" method="GET" class="flex flex-col w-full items-center">
+            
+            <!-- ID Input Block: w-329 너비로 중앙 정렬 -->
+            <div class="mt-62 w-329 flex flex-col" style="height: 86px;">
+                <!-- Label: input 필드와 왼쪽 정렬 -->
+                <label for="user-id" class="text-sm font-normal text-text-primary pl-1 mb-1" style="font-size: 15px;">ID</label>
+                
+                <!-- Input: w-full로 부모 w-329를 가득 채움 -->
+                <input
+                    type="text"
+                    id="user-id"
+                    name="user-id"
+                    class="input-style bg-input-bg border border-border-green rounded-full w-full"
+                    required
+                    aria-required="true"
+                    autocomplete="username"
+                />
+            </div>
+
+            <!-- Password Input Block (margin-top: 26px): w-329 너비로 중앙 정렬 -->
+            <div class="mt-26 w-329 flex flex-col" style="height: 86px;">
+                 <!-- Label: input 필드와 왼쪽 정렬 -->
+                 <label for="user-password" class="text-sm font-normal text-text-primary pl-1 mb-1" style="font-size: 15px;">password</label>
+                
+                <!-- Input: w-full로 부모 w-329를 가득 채움 -->
+                <input
+                    type="password"
+                    id="user-password"
+                    name="user-password"
+                    class="input-style bg-input-bg border border-border-green rounded-full w-full"
+                    required
+                    aria-required="true"
+                    autocomplete="current-password"
+                />
+            </div>
+
+            <!-- Login Button (margin-top: 161px): 중앙 정렬 -->
+            <div class="mt-161 w-full flex justify-center">
+                <button
+                    type="submit"
+                    class="w-198 h-53 bg-button-bg text-button-text font-extrabold text-[21px] rounded-full shadow-lg hover:bg-dark-green transition duration-150 transform hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-button-bg/50"
+                >
+                    Log - in
+                </button>
+            </div>
+        </form>
+
+        <!-- Sign Up Link (margin-top: 47px): 중앙 정렬 -->
+        <div class="mt-47 w-full flex justify-center mb-8">
+            <!-- 회원가입 페이지로 이동하도록 href="signup.html" 설정 -->
+            <a href="signup.html" 
+               class="text-signup-link font-extrabold text-[21px] hover:text-dark-green transition duration-150" 
+               style="width: 126px; text-align: center;">
+                Sign - up
+            </a>
+        </div>
+    </main>
+
+    <!-- 사용자 지정 경고창 함수 (Alert 대신 사용) -->
+    <script>
+        function customAlert(message) {
+            const container = document.createElement('div');
+            container.className = "fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50 p-4";
+            container.innerHTML = `
+                <div class="bg-white p-6 rounded-lg shadow-xl max-w-xs mx-auto text-center">
+                    <p class="text-gray-800 text-lg mb-4">${message}</p>
+                    <button id="close-alert" class="w-full bg-button-bg text-button-text py-2 rounded-full hover:bg-dark-green transition duration-150">확인</button>
+                </div>
+            `;
+            document.body.appendChild(container);
+            document.getElementById('close-alert').onclick = () => container.remove();
+        }
+    </script>
+</body>
+</html>

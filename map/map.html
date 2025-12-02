@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Map</title>
+    <!-- 폰트 연결 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 디자인 파일 연결 -->
+    <link rel="stylesheet" href="map.css">
+</head>
+<body>
+
+    <!-- 모바일 프레임 -->
+    <div class="mobile-frame">
+        
+        <!-- 1. 헤더 (녹색 띠) -->
+        <header class="top-header"></header>
+
+        <!-- 2. 네비게이션 탭 -->
+        <nav class="nav-tabs">
+            <!-- Local Map (활성) -->
+            <a href="http://127.0.0.1:5500/map.html" class="tab-item active">
+                <span>local map</span>
+            </a>
+            <!-- Rank Display (비활성) -->
+            <a href="http://127.0.0.1:5500/rank/rank.html" class="tab-item inactive">
+                <span>rank display</span>
+            </a>
+        </nav>
+
+        <!-- 3. 메인 콘텐츠 (지도) -->
+        <main class="map-area">
+            
+            <!-- 지도 배경 이미지 -->
+            <div class="map-background">
+                <img src="../images/map.png" alt="Korea Map" class="map-img" onerror="this.style.display='none'">
+                <!-- 이미지가 없을 때 보이는 대체 박스 -->
+                <div class="map-placeholder">Map Image Missing</div>
+            </div>
+
+            <!-- ★ [1] 서울 마커 ★ -->
+            <div class="marker-container seoul" onclick="openModal('seoul')">
+                <div class="marker-icon-box">
+                    <img src="../images/markheart.png" alt="marker" class="marker-img" data-fallback>
+                </div>
+                <!-- 둥둥 떠있는 애니메이션 원 -->
+                <div class="pulse-dot"></div>
+            </div>
+
+            <!-- ★ [2] 부산 마커 ★ -->
+            <div class="marker-container busan" onclick="openModal('busan')">
+                <div class="marker-icon-box">
+                    <img src="../images/markheart.png" alt="marker" class="marker-img" data-fallback>
+                </div>
+                <div class="pulse-dot small"></div>
+            </div>
+        </main>
+
+        <!-- 4. 하단 네비게이션 & 푸터 -->
+        <footer class="bottom-footer">
+            
+            <!-- Seoul 배너 (지도 위에 겹쳐진 텍스트) -->
+            <div class="seoul-banner">
+                <span>Seoul</span>
+            </div>
+            
+            <!-- 하단 녹색 배경 -->
+            <div class="footer-bg"></div>
+
+            <!-- 메뉴 아이콘들 -->
+            <div class="nav-icons">
+                <!-- Writing -->
+                <a href="http://127.0.0.1:5500/page1.html" class="nav-link">
+                    <div class="icon-box">
+                        <img src="../images/i-c0n11.png" alt="writing" class="nav-icon white-filter" data-fallback>
+                    </div>
+                    <span>writing</span>
+                </a>
+
+                <!-- Regional Groups (현재 활성 느낌) -->
+                <a href="http://127.0.0.1:5500/map.html" class="nav-link">
+                    <div class="icon-box">
+                        <img src="../images/i-cong2.png" alt="groups" class="nav-icon shadow-filter" data-fallback>
+                    </div>
+                    <span class="bold-text">regional<br>groups</span>
+                </a>
+
+                <!-- Mission -->
+                <a href="http://127.0.0.1:5500/mission/mission.html" class="nav-link">
+                    <div class="icon-box">
+                        <img src="../images/i-con3.png" alt="mission" class="nav-icon white-filter" data-fallback>
+                    </div>
+                    <span>mission</span>
+                </a>
+            </div>
+
+            <!-- 홈 버튼 -->
+            <a href="http://127.0.0.1:5500/main/main.html" class="home-btn">
+                <div class="home-circle">
+                    <img src="../images/i-con4.png" alt="home" class="nav-icon white-filter" data-fallback>
+                    <span class="home-text">home</span>
+                </div>
+            </a>
+        </footer>
+
+        <!-- 5. 팝업 모달 (마커 클릭 시 뜨는 창) -->
+        <div id="stat-modal" class="modal-overlay hidden">
+            <div id="modal-content" class="modal-window">
+                <!-- 닫기 버튼 (X) -->
+                <button onclick="closeModal()" class="close-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+                
+                <!-- 모달 내용 -->
+                <div class="modal-body">
+                    <div class="modal-icon-wrapper">
+                        <img src="./images/markheart.png" class="modal-icon green-filter" alt="icon">
+                    </div>
+                    <h2 id="region-name" class="region-title">Seoul</h2>
+                    <p class="sub-text">지역 선행 활동 통계</p>
+                    
+                    <div class="stats-container">
+                        <div class="stat-box main-score">
+                            <p class="stat-label">Total Good Deeds</p>
+                            <p id="good-deeds-score" class="stat-value big">1,240</p>
+                        </div>
+                        <div class="stat-row">
+                            <div class="stat-box small">
+                                <p class="stat-label">Rank</p>
+                                <p id="region-rank" class="stat-value green">1st</p>
+                            </div>
+                            <div class="stat-box small">
+                                <p class="stat-label">Trend</p>
+                                <p class="stat-value red">▲ 12%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="closeModal()" class="confirm-btn">확인</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 기능 파일 연결 -->
+    <script src="map.js"></script>
+</body>
+</html>

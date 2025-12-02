@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Mission</title>
+    <!-- 폰트 연결 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 디자인 파일 연결 -->
+    <link rel="stylesheet" href="mission.css">
+</head>
+<body>
+
+    <!-- 전체 모바일 프레임 -->
+    <div class="mobile-frame">
+        
+        <!-- 1. 상단 헤더 (제목 & 포인트) -->
+        <header class="top-header">
+            <h1>My Mission</h1>
+            <div class="point-badge">
+                <span class="pts-label">PTS</span>
+                <span id="user-points" class="pts-value">1,250</span>
+            </div>
+        </header>
+
+        <!-- 2. 달력 영역 -->
+        <section class="calendar-section">
+            <!-- 이번 달 표시 -->
+            <div id="current-month" class="month-display">January</div>
+
+            <!-- 요일 (일~토) -->
+            <div class="week-days">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+
+            <!-- 이번 주 날짜 (JS로 자동 생성) -->
+            <div id="weekly-dates" class="dates-grid"></div>
+
+            <!-- 확장된 전체 달력 (숨겨진 상태) -->
+            <div id="full-calendar" class="full-calendar">
+                <div class="calendar-grid">
+                    <!-- 예시 날짜들 (실제로는 JS로 관리 가능) -->
+                    <div class="faded">26</div><div class="faded">27</div><div class="faded">28</div><div class="faded">29</div><div class="faded">30</div><div class="faded">31</div>
+                    <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div>
+                    <div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div>
+                    <div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div>
+                    <div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div>
+                    <div>29</div><div>30</div>
+                </div>
+            </div>
+
+            <!-- 달력 펼치기/접기 버튼 -->
+            <div class="expand-btn" onclick="toggleCalendar()">
+                <svg id="calendar-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- 3. 미션 리스트 영역 -->
+        <main class="content-area">
+            
+            <!-- 미션 추가 버튼 -->
+            <div class="add-mission-card">
+                <span>Add a mission</span>
+                <button onclick="addNewMission()" class="add-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 미션 목록 -->
+            <div id="mission-list" class="mission-list">
+                
+                <!-- 미션 1 (미완료 상태) -->
+                <div class="mission-item">
+                    <span class="mission-text">Helping anyone in need</span>
+                    <button class="check-btn" onclick="toggleCheck(this)">
+                        <svg class="check-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 미션 2 (완료 상태 예시) -->
+                <div class="mission-item completed">
+                    <span class="mission-text">Picking up trash</span>
+                    <button class="check-btn checked" onclick="toggleCheck(this)">
+                        <svg class="check-icon visible" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- 4. 하단 네비게이션 -->
+        <footer class="bottom-nav">
+            <!-- 하단 녹색 배경 -->
+            <div class="nav-bg"></div>
+
+            <!-- 메뉴 아이콘들 -->
+            <div class="nav-items">
+                <!-- Writing -->
+                <a href="http://127.0.0.1:5500/page1.html" class="nav-link">
+                    <div class="icon-box">
+                        <img src="../images/i-c0n11.png" alt="Writing" class="nav-icon white-filter" data-fallback>
+                    </div>
+                    <span>writing</span>
+                </a>
+
+                <!-- Regional Groups -->
+                <a href="http://127.0.0.1:5500/map.html" class="nav-link">
+                    <div class="icon-box">
+                        <img src="../images/i-con2.png" alt="Groups" class="nav-icon shadow-filter" data-fallback>
+                    </div>
+                    <span class="bold-text">regional<br>groups</span>
+                </a>
+
+                <!-- Mission (현재 페이지) -->
+                <a href="http://127.0.0.1:5500/mission/mission.html" class="nav-link">
+                    <div class="icon-box">
+                        <img src="../images/i-cong3.png" alt="Mission" class="nav-icon icon-large" data-fallback>
+                    </div>
+                    <span class="bold-text dark-text">mission</span>
+                </a>
+            </div>
+
+            <!-- 홈 버튼 -->
+            <a href="http://127.0.0.1:5500/main/main.html" class="home-btn">
+                <div class="home-circle">
+                    <img src="../images/i-con4.png" alt="Home" class="nav-icon white-filter" data-fallback>
+                    <span class="home-text">home</span>
+                </div>
+            </a>
+        </footer>
+
+    </div>
+
+    <!-- 기능 파일 연결 -->
+    <script src="mission.js"></script>
+</body>
+</html>
