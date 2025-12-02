@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="mobile-frame">
+        
+        <!-- 1. 헤더 -->
+        <header class="top-header">
+            <i class="fa-solid fa-arrow-left header-icon" onclick="history.back()"></i>
+            <span class="header-title">My Page</span>
+            <i class="fa-solid fa-gear header-icon" onclick="alert('설정 이동')"></i>
+        </header>
+
+        <!-- 2. 메인 콘텐츠 -->
+        <main class="content-area">
+            
+            <!-- 프로필 섹션 -->
+            <div class="profile-section">
+                <!-- 이미지 변경을 위한 숨겨진 파일 입력창 -->
+                <input type="file" id="profile-upload" accept="image/*" style="display: none;">
+                
+                <!-- 클릭 시 파일 입력창 열기 -->
+                <div class="profile-img-box" onclick="triggerFileUpload()">
+                    <!-- 기본 이미지 -->
+                    <img src="https://cdn-icons-png.flaticon.com/512/4322/4322992.png" alt="Profile" class="profile-img" id="current-profile-img">
+                    <div class="edit-icon">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                </div>
+
+                <div class="user-name">HappyFox</div>
+                <div class="user-email">happyfox@example.com</div>
+                
+                <div class="level-container">
+                    <div class="info-badge">Lv. 17</div>
+                    <div class="info-badge">1,250 PTS</div>
+                </div>
+            </div>
+
+            <!-- 통계 섹션 -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-num">24</span>
+                    <span class="stat-label">Posts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">156</span>
+                    <span class="stat-label">Deeds</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">89</span>
+                    <span class="stat-label">Friends</span>
+                </div>
+            </div>
+
+            <!-- 메뉴 리스트 삭제됨 -->
+
+            <div class="logout-btn" onclick="confirmLogout()">Log out</div>
+        </main>
+
+        <!-- 3. 하단 내비게이션 -->
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="goToPage('../page1.html')">
+                <i class="fa-regular fa-pen-to-square"></i>
+                <span>writing</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('../map/map.html')">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>regional<br>groups</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('../mission/mission.html')">
+                <i class="fa-solid fa-list-check"></i>
+                <span>mission</span>
+            </div>
+        </nav>
+
+        <!-- 4. 홈 버튼 -->
+        <div class="home-btn-wrapper" onclick="goToPage('../main/main.html')">
+            <i class="fa-solid fa-house"></i>
+            <span>home</span>
+        </div>
+
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

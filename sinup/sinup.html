@@ -1,240 +1,85 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>회원가입 페이지</title>
-    <!-- Tailwind CSS CDN 로드 -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Firebase SDK 로드 -->
+    <link rel="stylesheet" href="style.css">
+    
     <script type="module" src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"></script>
     <script type="module" src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"></script>
-    <!-- Inter 폰트를 기본으로 사용하도록 설정 -->
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        /* 기존 디자인의 녹색 계열 색상을 Tailwind config에 추가 */
-        :root {
-            --color-bg-light: #fafff2; /* 기존 background-color */
-            --color-input-bg: #fffef5; /* 기존 input background-color */
-            --color-border: #27460c; /* 기존 border-color */
-            --color-primary: #36500d; /* 기존 sign-up button color */
-            --color-primary-dark: #2b3f0b;
-        }
-        .input-field {
-            border-color: var(--color-border) !important;
-            background-color: var(--color-input-bg) !important;
-        }
-    </style>
+    
+    <script type="module" src="app.js"></script>
+    
 </head>
-<body class="bg-[var(--color-bg-light)] min-h-screen flex items-center justify-center p-4">
+<body>
 
-    <div class="w-full max-w-md bg-[var(--color-input-bg)] p-8 sm:p-10 rounded-3xl shadow-2xl border border-[var(--color-border)]">
-
-        <!-- 타이틀 -->
-        <h1 class="text-5xl font-extrabold italic text-[var(--color-primary-dark)] text-center mb-8 sm:mb-10">Sign - up</h1>
-
-        <!-- 회원가입 폼 -->
-        <form id="signup-form" class="space-y-6" onsubmit="handleSignUp(event)">
-
-            <!-- ID 입력 필드 -->
-            <div>
-                <label for="user-id" class="text-sm font-semibold text-[var(--color-primary-dark)] block mb-1 ml-4">ID</label>
-                <input 
-                    type="text" 
-                    id="user-id" 
-                    class="input-field w-full h-[63px] px-6 text-lg rounded-full border border-2 focus:ring-2 focus:ring-[var(--color-primary)] outline-none transition duration-150" 
-                    placeholder="아이디(이메일) 입력" 
-                    required
-                >
-            </div>
-
-            <!-- Password 입력 필드 -->
-            <div>
-                <label for="user-password" class="text-sm font-semibold text-[var(--color-primary-dark)] block mb-1 ml-4">Password</label>
-                <input 
-                    type="password" 
-                    id="user-password" 
-                    class="input-field w-full h-[63px] px-6 text-lg rounded-full border border-2 focus:ring-2 focus:ring-[var(--color-primary)] outline-none transition duration-150" 
-                    placeholder="비밀번호 입력 (최소 6자)" 
-                    required
-                    minlength="6"
-                >
-            </div>
-
-            <!-- Password 확인 필드 (추가됨) -->
-            <div>
-                <label for="confirm-password" class="text-sm font-semibold text-[var(--color-primary-dark)] block mb-1 ml-4">Confirm Password</label>
-                <input 
-                    type="password" 
-                    id="confirm-password" 
-                    class="input-field w-full h-[63px] px-6 text-lg rounded-full border border-2 focus:ring-2 focus:ring-[var(--color-primary)] outline-none transition duration-150" 
-                    placeholder="비밀번호 확인" 
-                    required
-                >
-            </div>
-
-            <!-- 메시지 박스 (경고/성공 메시지 표시) -->
-            <div id="message-box" class="p-3 text-sm rounded-lg text-center font-medium hidden"></div>
-
-            <!-- 회원가입 버튼 -->
-            <button type="submit" id="signup-button" class="w-full py-4 mt-6 bg-[var(--color-primary)] text-[#faffec] font-extrabold text-xl rounded-full shadow-lg hover:bg-[var(--color-primary-dark)] transition duration-300 transform hover:scale-[1.01]">
-                Sign - up
-            </button>
-
-            <!-- OR 구분선 -->
-            <div class="flex items-center my-8">
-                <div class="flex-grow border-t border-[var(--color-border)] opacity-50"></div>
-                <span class="flex-shrink mx-4 text-[var(--color-primary-dark)] font-bold italic text-lg opacity-80">or</span>
-                <div class="flex-grow border-t border-[var(--color-border)] opacity-50"></div>
-            </div>
-
-            <!-- SNS 로그인 버튼 (기존의 원형 디자인 유지하며 아이콘 추가) -->
-            <div class="flex justify-center space-x-12">
-                <!-- Google 로그인 (예시) -->
-                <button type="button" class="w-16 h-16 rounded-full border border-[var(--color-border)] bg-white flex items-center justify-center shadow-md hover:bg-gray-50 transition duration-150" aria-label="Google Sign Up">
-                    <!-- Google Icon (Inline SVG) -->
-                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.24 12c.51 0 .97.03 1.4-.08a6.38 6.38 0 00-.07-2.18c-.46-1.52-1.87-2.61-3.66-2.61a4.9 4.9 0 00-4.91 4.9c0 2.7 2.21 4.9 4.91 4.9a4.42 4.42 0 003.11-1.28l1.37 1.34c-1.46 1.47-3.48 2.37-5.48 2.37-4.14 0-7.5-3.36-7.5-7.5 0-4.13 3.36-7.5 7.5-7.5 4.14 0 7.5 3.36 7.5 7.5 0 .28-.02.55-.06.81l-7.44-.01z" fill="#4285F4"/><path d="M12.24 12v-.01z" fill="#34A853"/><path d="M19.12 12c0-.85-.14-1.68-.38-2.45h-6.5V14h3.76c-.16.98-.67 1.83-1.47 2.45l2.96 2.9C18.15 17.51 19.12 14.86 19.12 12z" fill="#EA4335"/><path d="M5.33 12c0-.52.09-1.03.23-1.51l-3.23-2.5C1.69 9.17 1.5 10.55 1.5 12c0 1.45.19 2.83.58 4l3.24-2.5c-.14-.48-.23-.99-.23-1.5z" fill="#FBBC05"/></svg>
-                </button>
-                
-                <!-- Kakao/Naver 등 다른 SNS 로그인 (예시) -->
-                <button type="button" class="w-16 h-16 rounded-full border border-[var(--color-border)] bg-[#FEE500] flex items-center justify-center shadow-md hover:opacity-90 transition duration-150" aria-label="Kakao Sign Up">
-                    <!-- Placeholder Icon (Speech Bubble for chat app integration/Kakao style) -->
-                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2C6.477 2 2 6.477 2 12c0 2.155.674 4.153 1.815 5.823l-.112 1.096c-.161 1.571 1.761 2.38 2.924 1.258l.78-.758C8.598 20.316 10.22 21 12 21c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill="#3C1E1E"/>
-                        <path d="M12 3c4.97 0 9 4.03 9 9 0 1.78-.506 3.447-1.385 4.887l-.096.115-.098.082-.093.076a8.944 8.944 0 00-3.155 1.521l-.248.156-.23.14-.199.117-.183.102a1.05 1.05 0 01-1.018-.016l-.284-.187-.27-.18-.242-.164-.216-.145-.187-.123-.162-.107-.134-.088-.11-.07-.083-.056-.058-.039a.7.7 0 00-.7-.008l-.134.088-.162.107-.187.123-.216.145-.242.164-.27.18-.284.187a1.05 1.05 0 01-1.018.016l-.183-.102-.199-.117-.23-.14-.248-.156a8.944 8.944 0 00-3.155-1.521l-.093-.076-.098-.082-.096-.115A8.92 8.92 0 013 12c0-4.97 4.03-9 9-9z" fill="#4B3931" fill-opacity=".2"/>
-                    </svg>
-                </button>
-            </div>
-        </form>
-    </div>
-
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInWithCustomToken, signInAnonymously, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        // Firestore는 사용하지 않지만, 기본 템플릿에 따라 포함합니다.
-        // import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"; 
-
-        // 전역 변수 설정 (Canvas 환경에서 제공됨)
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-
-        let auth = null;
-        let isAuthReady = false;
-
-        // 메시지 표시 함수 (alert() 대신 사용)
-        function showMessage(text, isError = false) {
-            const msgBox = document.getElementById('message-box');
-            msgBox.textContent = text;
-            msgBox.classList.remove('hidden');
-            
-            // Tailwind 클래스로 스타일링
-            if (isError) {
-                msgBox.classList.remove('bg-green-100', 'text-green-800');
-                msgBox.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-400');
-            } else {
-                msgBox.classList.remove('bg-red-100', 'text-red-800', 'border', 'border-red-400');
-                msgBox.classList.add('bg-green-100', 'text-green-800');
-            }
-        }
+    <div class="device-screen">
         
-        // 1. Firebase 초기화 및 인증
-        async function initializeFirebase() {
-            if (!firebaseConfig) {
-                console.error("Firebase config is missing. Cannot initialize Firebase.");
-                showMessage("오류: Firebase 설정이 누락되어 기능을 사용할 수 없습니다.", true);
-                return;
-            }
+        <div class="signup-container">
 
-            try {
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
+            <div class="form-content">
+                <h1 class="signup-title">Sign - up</h1>
 
-                // 초기 인증 처리
-                if (initialAuthToken) {
-                    await signInWithCustomToken(auth, initialAuthToken);
-                } else {
-                    await signInAnonymously(auth);
-                }
+                <form id="signup-form" onsubmit="handleSignUp(event)">
 
-                // 인증 상태 리스너 설정
-                onAuthStateChanged(auth, (user) => {
-                    if (user) {
-                        console.log("Firebase Auth Ready. User ID:", user.uid);
-                    } else {
-                        console.log("No user signed in.");
-                    }
-                    isAuthReady = true;
-                });
+                    <div class="input-group">
+                        <label for="user-id">ID</label>
+                        <input 
+                            type="email" 
+                            id="user-id" 
+                            placeholder="아이디 (이메일) 입력" 
+                            required
+                        >
+                    </div>
 
-            } catch (error) {
-                console.error("Firebase initialization failed:", error);
-                showMessage(`Firebase 초기화 실패: ${error.message}`, true);
-            }
-        }
+                    <div class="input-group">
+                        <label for="user-password">password</label>
+                        <input 
+                            type="password" 
+                            id="user-password" 
+                            placeholder="비밀번호 입력 (최소 6자)" 
+                            required
+                            minlength="6"
+                        >
+                    </div>
 
-        // 2. 회원가입 처리 함수
-        window.handleSignUp = async function (event) {
-            event.preventDefault();
+                    <div class="input-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="confirm-password" 
+                            placeholder="비밀번호 확인" 
+                            required
+                        >
+                    </div>
+                </form>
+            </div>
             
-            if (!isAuthReady) {
-                showMessage("인증 시스템 준비 중입니다. 잠시 후 다시 시도해 주세요.", true);
-                return;
-            }
-
-            const email = document.getElementById('user-id').value.trim();
-            const password = document.getElementById('user-password').value;
-            const confirmPassword = document.getElementById('confirm-password').value;
-            const signupButton = document.getElementById('signup-button');
-
-            // 1. 비밀번호 일치 확인
-            if (password !== confirmPassword) {
-                showMessage("오류: 비밀번호와 비밀번호 확인이 일치하지 않습니다.", true);
-                return;
-            }
-
-            signupButton.disabled = true;
-            signupButton.textContent = "가입 처리 중...";
-            
-            // 2. Firebase 회원가입 시도
-            try {
-                // Firebase Auth는 ID로 이메일 형식을 요구하므로, ID 필드를 이메일로 사용합니다.
-                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            <div class="form-content">
                 
-                // 가입 성공
-                showMessage(`회원가입 성공! 사용자 UID: ${userCredential.user.uid}`, false);
-                console.log("Sign-up successful:", userCredential.user);
-                
-                // 성공 후 폼 초기화 (선택 사항)
-                document.getElementById('signup-form').reset();
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <span>or</span>
+                    <div class="divider-line"></div>
+                </div>
 
-            } catch (error) {
-                let errorMessage = "회원가입에 실패했습니다. 다시 시도해 주세요.";
-                
-                // Firebase 에러 코드에 따른 상세 메시지
-                if (error.code === 'auth/email-already-in-use') {
-                    errorMessage = "오류: 이미 사용 중인 이메일(ID)입니다.";
-                } else if (error.code === 'auth/invalid-email') {
-                    errorMessage = "오류: 유효하지 않은 이메일(ID) 형식입니다.";
-                } else if (error.code === 'auth/weak-password') {
-                    errorMessage = "오류: 비밀번호는 최소 6자 이상이어야 합니다.";
-                } else {
-                    errorMessage = `회원가입 실패: ${error.message}`;
-                }
-                
-                showMessage(errorMessage, true);
-                console.error("Sign-up failed:", error);
-            } finally {
-                signupButton.disabled = false;
-                signupButton.textContent = "Sign - up";
-            }
-        };
+                <div class="sns-buttons">
+                    
+                    <button type="button" class="sns-button naver" aria-label="Naver Sign Up">
+                        <span>N</span>
+                    </button>
+                    
+                    <button type="button" class="sns-button" aria-label="Google Sign Up">
+                        <svg class="w-8 h-8" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.24 12c.51 0 .97.03 1.4-.08a6.38 6.38 0 00-.07-2.18c-.46-1.52-1.87-2.61-3.66-2.61a4.9 4.9 0 00-4.91 4.9c0 2.7 2.21 4.9 4.91 4.9a4.42 4.42 0 003.11-1.28l1.37 1.34c-1.46 1.47-3.48 2.37-5.48 2.37-4.14 0-7.5-3.36-7.5-7.5 0-4.13 3.36-7.5 7.5-7.5 4.14 0 7.5 3.36 7.5 7.5 0 .28-.02.55-.06.81l-7.44-.01z" fill="#4285F4"/><path d="M12.24 12v-.01z" fill="#34A853"/><path d="M19.12 12c0-.85-.14-1.68-.38-2.45h-6.5V14h3.76c-.16.98-.67 1.83-1.47 2.45l2.96 2.9C18.15 17.51 19.12 14.86 19.12 12z" fill="#EA4335"/><path d="M5.33 12c0-.52.09-1.03.23-1.51l-3.23-2.5C1.69 9.17 1.5 10.55 1.5 12c0 1.45.19 2.83.58 4l3.24-2.5c-.14-.48-.23-.99-.23-1.5z" fill="#FBBC05"/></svg>
+                    </button>
+                </div>
 
-        // 페이지 로드 시 Firebase 초기화
-        window.addEventListener('load', initializeFirebase);
-    </script>
+                <button type="submit" id="signup-button" form="signup-form" class="login-button">
+                    Log - in
+                </button>
+            </div>
+
+        </div>
+    </div>
 </body>
 </html>

@@ -1,0 +1,261 @@
+ /* 기본 스타일 및 컨테이너 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #111827;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 412px;
+            min-height: 917px;
+            background-color: #F0EEE1;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            /* 하단 네비게이션 바 공간 확보 (높이 80px 고려) */
+            padding-bottom: 100px; 
+            box-sizing: border-box;
+            position: relative; /* 하단 바 absolute 배치를 위해 */
+        }
+
+        /* 상단 헤더 */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 20px 15px;
+            gap: 5px;
+            background-color: #384F38;
+        }
+       
+        .title-input {
+            flex-grow: 1;
+            padding: 10px 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #F0EEE1;
+            color: #384F38;
+            font-size: 16px;
+        }
+
+        .action-button {
+            padding: 10px 8px;
+            border: none;
+            border-radius: 8px;
+            background-color: #5C775C;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 13px;
+        }
+
+        /* 툴바 스타일 */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 10px 15px;
+            border-bottom: 1px solid #E6E5D7;
+            background-color: #F0EEE1;
+            gap: 8px 10px;
+        }
+        .tool-item {
+            position: relative;
+            padding: 5px 10px;
+            border: 1px solid #D1D1C4;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #384F38;
+            background-color: #F0EEE1;
+            display: flex;
+            align-items: center;
+            height: 25px;
+        }
+        .tool-item.active { background-color: #D1D1C4; }
+       
+        .color-picker-input {
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+            min-width: 25px;
+            min-height: 25px;
+        }
+
+        .tool-item input[type="number"] {
+            width: 30px;
+            text-align: center;
+            border: none;
+            outline: none;
+            background: none;
+            color: #384F38;
+            padding: 0;
+        }
+        .tool-item select {
+            border: none;
+            outline: none;
+            background: none;
+            color: #384F38;
+            font-size: 14px;
+            padding: 0;
+            cursor: pointer;
+        }
+        #bg-color-item {
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            background-color: #5C775C;
+            border: 1px solid #D1D1C4;
+            padding: 0;
+        }
+        #bg-color-item .color-picker-input {
+            width: 25px;
+            height: 25px;
+        }
+
+        /* 글 작성 영역 */
+        .writing-area {
+            padding: 15px;
+        }
+        #content {
+            width: 100%;
+            min-height: 300px;
+            padding: 15px;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 15px;
+            background-color: #5C775C;
+            color: #F8F7EE;
+            resize: none;
+            font-size: 16px;
+            outline: none;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            caret-color: #F8F7EE;
+        }
+
+        /* 태그 영역 */
+        .tag-area { padding: 15px; }
+        .tag-input-wrapper { background-color: #D1D1C4; border-radius: 8px; padding: 10px 15px; margin-bottom: 10px; display: flex;}
+        #tag-input { flex-grow: 1; border: none; background: none; color: #384F38; font-size: 16px; outline: none; }
+        #tag-display-area { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+       
+        .tag-box {
+            background-color: #5C775C;
+            color: #F8F7EE;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        .tag-box.at-tag {
+            background-color: #E6E5D7;
+            color: #384F38;
+        }
+        .tag-box .delete-tag { margin-left: 8px; cursor: pointer; font-weight: bold; }
+
+        .post-settings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #384F38;
+        }
+        .post-settings select {
+            padding: 5px 8px;
+            border-radius: 5px;
+            border: 1px solid #D1D1C4;
+            background-color: #F0EEE1;
+            color: #384F38;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* --- [NEW] 하단 내비게이션 바 및 홈 버튼 --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background-color: #6B8E4E;
+            display: flex;
+            align-items: center;
+            /* 아이콘 간격 균등 배치 */
+            justify-content: space-between; 
+            /* 홈 버튼 가림 방지 (중요!) */
+            padding-right: 120px; 
+            padding-left: 10px;
+            z-index: 30;
+            box-sizing: border-box;
+            border-bottom-left-radius: inherit; /* 컨테이너 둥근 모서리 상속 (필요 시) */
+            border-bottom-right-radius: inherit;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 10px;
+            position: relative;
+            z-index: 32;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .nav-item span {
+            white-space: nowrap; 
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .home-btn-wrapper {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 90px;
+            height: 90px;
+            background-color: #4A5D23;
+            border-radius: 50%;
+            border: 8px solid #6B8E4E;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 31;
+        }
+
+        .home-btn-wrapper i {
+            font-size: 38px;
+            color: white;
+            margin-bottom: 2px;
+            margin-top: 4px;
+        }
+
+        .home-btn-wrapper span {
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }

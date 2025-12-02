@@ -7,15 +7,15 @@ body {
     align-items: center;
     min-height: 100vh;
     margin: 0;
-    overflow: hidden; /* 배경 스크롤 방지 */
+    overflow: hidden;
 }
 
-/* --- 모바일 프레임 (수정됨) --- */
+/* --- 모바일 프레임 --- */
 .mobile-frame {
-    width: 100%;           /* 수정: 화면 너비에 맞게 유동적으로 조절 */
-    max-width: 412px;      /* 수정: 최대 너비는 412px로 제한 */
-    height: 90vh;          /* 화면 높이의 90% */
-    max-height: 917px;     /* 최대 높이 제한 */
+    width: 100%;           
+    max-width: 412px;      
+    height: 90vh;          
+    max-height: 917px;     
     background-color: #FDFEF8; 
     border-radius: 40px;
     position: relative;
@@ -36,7 +36,7 @@ body {
     color: #FDFEF8;
     z-index: 20;
     flex-shrink: 0;
-    box-sizing: border-box; /* 패딩 포함 크기 계산 */
+    box-sizing: border-box;
 }
 
 .top-header h1 {
@@ -100,11 +100,10 @@ body {
     margin-bottom: 8px;
 }
 
-/* 날짜 아이템 스타일 */
 .date-item {
-    width: 100%; /* 부모 그리드에 맞춤 */
-    aspect-ratio: 1; /* 정사각형 비율 유지 */
-    max-width: 40px; /* 너무 커지지 않게 */
+    width: 100%; 
+    aspect-ratio: 1; 
+    max-width: 40px; 
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -137,7 +136,6 @@ body {
 }
 .hidden { display: none; }
 
-/* 달력 확장 애니메이션 */
 .full-calendar {
     border-top: 1px solid rgba(105, 124, 71, 0.5);
     margin-top: 8px;
@@ -179,7 +177,8 @@ body {
 .content-area {
     flex: 1;
     overflow-y: auto;
-    padding: 24px 20px 220px 20px; 
+    /* 하단 바에 가려지지 않도록 여백 조정 (80px + @) */
+    padding: 24px 20px 120px 20px; 
     background-color: #FDFEF8;
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -218,7 +217,6 @@ body {
 
 .mission-list { display: flex; flex-direction: column; gap: 16px; }
 
-/* 미션 아이템 스타일 */
 .mission-item {
     width: 100%;
     height: 100px;
@@ -262,7 +260,6 @@ body {
     transition: all 0.3s;
 }
 
-/* 미션 완료 상태 스타일 */
 .mission-item.completed {
     background-color: #435525;
     opacity: 0.9;
@@ -279,105 +276,78 @@ body {
     color: #FDFEF8;
 }
 
-/* --- 4. 하단 네비게이션 --- */
+/* --- 4. 하단 내비게이션 바 및 홈 버튼 --- */
 .bottom-nav {
     position: absolute;
     bottom: 0;
-    left: 0;
     width: 100%;
-    height: 230px;
-    z-index: 30;
-    pointer-events: none;
-    overflow: hidden; /* 삐져나감 방지 */
-    border-radius: 0 0 40px 40px; /* 프레임 곡률 맞춤 */
-}
-
-.nav-bg {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 90px;
-    background-color: #697c47;
-    pointer-events: auto;
-}
-
-.nav-items {
-    position: absolute;
-    bottom: 20px;
-    left: 0;
-    width: 100%;
+    height: 80px;
+    background-color: #6B8E4E;
     display: flex;
-    align-items: flex-end;
-    padding: 0 24px;
-    pointer-events: auto;
-    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-between; /* 아이콘 간격 균등 배치 */
+    /* [핵심 수정] 홈 버튼(90px) + 여백(20px) + 간격(10px) = 120px 확보 */
+    padding-right: 120px; 
+    padding-left: 10px; /* 왼쪽 균형을 위한 약간의 여백 */
+    z-index: 30;
+    box-sizing: border-box; /* 패딩이 너비에 포함되도록 설정 */
 }
 
-.nav-link {
+.nav-item {
+    flex: 1; /* 남은 공간을 3등분하여 차지 */
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    margin-right: 28px;
+    justify-content: center;
+    color: white;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.2s;
-    flex-shrink: 0; /* 공간 부족해도 찌그러짐 방지 */
-}
-.nav-link:hover { transform: scale(1.05); }
-
-.icon-box {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.nav-icon { width: 32px; height: 32px; object-fit: contain; }
-.nav-icon.icon-large { width: 56px; height: 56px; }
-
-.nav-link span {
     font-size: 10px;
-    color: #f5fee9;
-    font-style: italic;
-    font-weight: 500;
+    position: relative;
+    z-index: 32;
 }
-.nav-link span.bold-text {
-    font-weight: 700;
+
+.nav-item i {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.nav-item span {
+    /* 텍스트가 줄바꿈되어 레이아웃이 깨지는 것을 방지 */
+    white-space: nowrap; 
     text-align: center;
+    line-height: 1.2;
 }
-.nav-link span.dark-text { color: #34421b; }
 
-/* 필터 효과 */
-.white-filter { filter: brightness(0) invert(1); }
-.shadow-filter { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.25)); }
-
-/* 홈 버튼 */
-.home-btn {
+.home-btn-wrapper {
     position: absolute;
-    bottom: 30px;
+    bottom: 20px;
     right: 20px;
-    width: 130px;
-    height: 130px;
-    pointer-events: auto;
-    text-decoration: none;
-}
-
-.home-circle {
-    width: 100%;
-    height: 100%;
-    background-color: #38471d;
+    width: 90px;
+    height: 90px;
+    background-color: #4A5D23; /* 진한 쑥색 */
     border-radius: 50%;
-    border: 4px solid #8ba363;
+    /* 이미지처럼 바깥쪽 테두리(네비바 색상) 효과 */
+    border: 8px solid #6B8E4E; 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
-    transition: background-color 0.2s;
-    box-sizing: border-box;
+    /* 그림자 효과 강화 */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3); 
+    cursor: pointer;
+    z-index: 31;
 }
-.home-circle:hover { background-color: #2f3b18; }
-.home-circle .nav-icon { width: 48px; height: 48px; margin-bottom: 4px; }
-.home-text { font-size: 20px; font-style: italic; font-weight: 500; color: #f5fee9; }
+
+.home-btn-wrapper i {
+    font-size: 38px;
+    color: white;
+    margin-bottom: 2px;
+    margin-top: 4px; /* 아이콘 시각적 중앙 정렬 미세 조정 */
+}
+
+.home-btn-wrapper span {
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}

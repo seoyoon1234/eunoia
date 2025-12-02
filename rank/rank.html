@@ -6,6 +6,8 @@
     <title>Rank Display</title>
     <!-- 폰트 불러오기 -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 아이콘 사용을 위한 FontAwesome CDN 추가 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- 디자인 파일(CSS) 연결 -->
     <link rel="stylesheet" href="rank.css">
 </head>
@@ -82,7 +84,7 @@
 
         </main>
 
-        <!-- 4. 내 구역 (My Area) - 화면 하단 위에 둥둥 떠있는 요소 -->
+        <!-- 4. 내 구역 (My Area) -->
         <div class="my-area-overlay">
             <div class="my-area-label">
                 <span>my area</span>
@@ -90,44 +92,37 @@
             <div class="my-rank-badge">1</div>
         </div>
 
-        <!-- 5. 하단 메뉴바 (Footer) -->
-        <footer class="bottom-nav">
-            <!-- 하단 녹색 배경 -->
-            <div class="nav-background"></div>
-
-            <!-- 아이콘 버튼들 -->
-            <div class="nav-icons">
-                <!-- Writing 버튼 -->
-                <a href="http://127.0.0.1:5500/page1.html" class="icon-btn">
-                    <img src="../images/i-c0n11.png" alt="Writing" class="icon-img white-filter">
-                    <span>writing</span>
-                </a>
-
-                <!-- Regional Groups 버튼 -->
-                <a href="http://127.0.0.1:5500/map.html" class="icon-btn">
-                    <img src="../images/i-cong2.png" alt="Groups" class="icon-img shadow-filter">
-                    <span class="bold-text">regional<br>groups</span>
-                </a>
-
-                <!-- Mission 버튼 -->
-                <a href="http://127.0.0.1:5500/mission/mission.html" class="icon-btn">
-                    <img src="../images/i-con3.png" alt="Mission" class="icon-img white-filter icon-large">
-                    <span>mission</span>
-                </a>
+        <!-- [변경됨] 하단 내비게이션 바 -->
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="goToPage('../page1.html')">
+                <i class="fa-regular fa-pen-to-square"></i>
+                <span>writing</span>
             </div>
+            <div class="nav-item" onclick="goToPage('../map/map.html')">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>regional<br>groups</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('../mission/mission.html')">
+                <i class="fa-solid fa-list-check"></i>
+                <span>mission</span>
+            </div>
+        </nav>
 
-            <!-- 홈 버튼 (오른쪽 구석 둥근 버튼) -->
-            <a href="http://127.0.0.1:5500/main/main.html" class="home-btn">
-                <div class="home-circle">
-                    <img src="../images/i-con4.png" alt="Home" class="icon-img white-filter">
-                    <span class="home-text">home</span>
-                </div>
-            </a>
-        </footer>
+        <!-- [변경됨] 우측 하단 둥근 홈 버튼 -->
+        <div class="home-btn-wrapper" onclick="goToPage('../main/main.html')">
+            <i class="fa-solid fa-house"></i>
+            <span>home</span>
+        </div>
 
     </div>
 
     <!-- 기능 파일(JS) 연결 -->
     <script src="rank.js"></script>
+    <script>
+        // 페이지 이동 함수
+        function goToPage(url) {
+            window.location.href = url;
+        }
+    </script>
 </body>
 </html>

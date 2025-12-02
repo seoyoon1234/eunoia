@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>메인화면</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* 1. 전역 설정 및 변수 */
+        :root {
+            --bg-color: #FAFFF0;
+            --primary-dark: #50632A; 
+            --secondary-dark: #31460E; 
+            --light-accent: #CCD9B3; 
+            --nav-bg-color: #697C47; 
+            --nav-text-color: #F5FEE9; 
+            --fab-label-color: #38471D; 
+            --header-icon-color: #50632A; 
+
+            --header-height: 70px;
+            --slide-height: 220px;
+            --nav-height: 70px;
+            --fab-outer-size: 80px; 
+            --fab-inner-size: 70px; 
+            --container-padding: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        body {
+            background-color: #111827; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 2. 앱 컨테이너 */
+        #app-container {
+            width: 375px; 
+            height: 812px;
+            background-color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden; 
+            transition: opacity 0.3s;
+        }
+
+        /* 3. 헤더 영역 */
+        #main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px var(--container-padding);
+            height: var(--header-height);
+            background-color: var(--bg-color);
+            z-index: 10;
+        }
+
+        #main-header h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        #menu-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--header-icon-color); 
+            font-size: 30px;
+            cursor: pointer;
+        }
+        
+        /* 4. 상단 슬라이드 영역 */
+        #slide-container {
+            height: var(--slide-height);
+            padding: 0 var(--container-padding);
+            position: relative;
+            overflow: hidden; 
+            margin-bottom: 20px; 
+        }
+
+        .swiper-wrapper {
+            display: flex;
+            /* 2개의 카드를 옆으로 나열하기 위해 200% 유지 */
+            width: 200%; 
+            transition: transform 0.3s ease-out;
+            height: 100%; 
+            padding-right: 0;
+        }
+
+        .slide-card {
+            flex-shrink: 0; 
+            /* swiper-wrapper 너비 200%의 50%를 차지하면, 실제 뷰포트 너비 100%가 됩니다. */
+            width: 50%; 
+            height: 90%; 
+            background-color: var(--secondary-dark); 
+            border-radius: 15px;
+            padding: 20px;
+            margin-right: 0; /* 마진 제거 */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* 슬라이드 카드의 내부 내용 스타일 (변동 없음) */
+        .user-area-label {
+            color: var(--light-accent); 
+            background-color: var(--primary-dark); 
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            align-self: flex-start;
+            position: absolute; 
+            top: 15px;
+            left: 15px;
+        }
+
+        .temperature, .level-info, .points {
+            color: var(--bg-color); 
+        }
+
+        .temperature {
+            font-size: 55px;
+            font-weight: 300;
+            align-self: flex-end;
+            margin-top: 25px; 
+        }
+        
+        .level-info {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: left; 
+            position: absolute; 
+            bottom: 40px;
+            left: 20px;
+        }
+        .points {
+            font-size: 16px;
+            align-self: flex-end;
+            margin-top: -10px;
+            position: absolute; 
+            bottom: 40px;
+            right: 20px;
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            background-color: var(--light-accent); 
+            border-radius: 4px;
+            position: absolute; 
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: var(--bg-color); 
+            border-radius: 4px;
+        }
+
+        .swiper-pagination {
+            position: absolute;
+            bottom: -5px; 
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+        }
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--light-accent); 
+            margin: 0 4px;
+        }
+        .dot.active {
+            background-color: var(--primary-dark); 
+        }
+
+        /* 5. 메인 콘텐츠 영역 (직사각형) */
+        #content-scroll-area {
+            height: calc(812px - var(--header-height) - var(--slide-height) - var(--nav-height) - 20px); 
+            overflow-y: auto;
+            padding: 0 var(--container-padding);
+        }
+
+        .top-content-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .content-box {
+            background-color: var(--primary-dark); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--bg-color); 
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            overflow: hidden; 
+            border-radius: 0; 
+        }
+
+        /* whole post, save 박스 (윗 둥글, 아래 각진 직사각형) */
+        .content-box.half-width {
+            width: calc(50% - 7.5px); 
+            height: 140px; 
+            border-radius: 15px 15px 0 0; 
+            clip-path: none; 
+            padding-bottom: 0; 
+            text-align: center;
+        }
+
+        /* my writing 박스 (모두 둥근 직사각형) */
+        .content-box.full-width {
+            width: 100%;
+            height: 180px;
+            margin-bottom: 15px;
+            border-radius: 15px; 
+            clip-path: none; 
+        }
+
+        .content-spacer {
+            height: 20px;
+        }
+
+        /* 6. 하단 내비게이션 바 및 FAB */
+        #bottom-nav {
+            position: absolute; 
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background-color: var(--nav-bg-color); 
+            display: flex;
+            justify-content: space-around; 
+            align-items: flex-start;
+            padding: 5px 0 0 0; 
+            border-top: 1px solid var(--light-accent); 
+            z-index: 50;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--nav-text-color); 
+            padding-top: 5px;
+            width: 25%; 
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            z-index: 51; 
+        }
+
+        /* FAB (Search) - 오른쪽 끝, 큰 원형 */
+        #search-fab {
+            position: absolute; 
+            right: 0; 
+            bottom: 0; 
+            transform: translateY(-30px); 
+            
+            background-color: var(--nav-bg-color); 
+            border-radius: 50%;
+            width: var(--fab-outer-size); 
+            height: var(--fab-outer-size); 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); 
+            z-index: 60; 
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* FAB 내부 원 (중앙) */
+        #search-fab::before {
+            content: '';
+            position: absolute;
+            width: var(--fab-inner-size); 
+            height: var(--fab-inner-size); 
+            background-color: var(--primary-dark); 
+            border-radius: 50%;
+            z-index: -1; 
+        }
+        
+        /* FAB 아이콘 */
+        #search-fab img {
+            width: 35px; 
+            height: 35px; 
+            filter: invert(100%); 
+            margin-bottom: 0;
+            z-index: 1; 
+        }
+
+        /* FAB 아래 텍스트 */
+        #search-fab .nav-text {
+            position: absolute; 
+            bottom: 5px; 
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--fab-label-color); 
+            font-size: 10px;
+            white-space: nowrap; 
+        }
+
+        /* 일반 내비게이션 아이템 스타일 */
+        .nav-item img {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 2px;
+            transition: transform 0.2s, filter 0.2s; 
+            filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%); 
+        }
+
+        .nav-text { font-size: 10px; text-transform: uppercase; }
+
+        /* 클릭/활성화 시 효과 */
+        .nav-item.active-nav-item:not(#search-fab) {
+            transform: scale(1.1);
+            color: var(--bg-color);
+        }
+
+        .nav-item.active-nav-item:not(#search-fab) img {
+            filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+        }
+
+        /* 7~9. 사이드 메뉴, 오버레이, 모달 (유지) */
+        #side-drawer { 
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 65%; 
+            height: 100%;
+            background-color: var(--secondary-dark); 
+            transform: translateX(100%); 
+            transition: transform 0.3s ease-out; 
+            z-index: 100;
+        }
+        
+        #side-drawer.active {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 25px 30px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--bg-color);
+            border: 2px solid var(--light-accent); 
+        }
+
+        #drawer-close-btn {
+            background: none;
+            border: none;
+            color: var(--bg-color);
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .menu-item {
+            display: block;
+            text-decoration: none;
+            color: var(--bg-color);
+            font-size: 18px;
+            padding: 15px 25px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 99;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        #login-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal-hidden {
+            display: none !important;
+        }
+
+        .modal-content {
+            background-color: var(--bg-color);
+            padding: 25px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: var(--accent-dark);
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .modal-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 48%;
+            transition: background-color 0.2s;
+        }
+
+        .modal-btn.confirm {
+            background-color: var(--primary-dark);
+            color: var(--bg-color);
+        }
+
+        .modal-btn.cancel {
+            background-color: var(--light-accent);
+            color: var(--accent-dark);
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="login-modal" class="modal-hidden">
+        <div class="modal-content">
+            <p>서비스 이용을 위해 **로그인이 필요합니다.**</p>
+            <div class="modal-buttons">
+                <button id="modal-confirm-btn" class="modal-btn confirm">확인</button>
+                <button id="modal-cancel-btn" class="modal-btn cancel">돌아가기</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container">
+        
+        <header id="main-header">
+            <h1>Hello!</h1>
+            <button id="menu-toggle-btn" aria-label="메뉴 열기">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <div id="slide-container">
+            <div id="swiper-wrapper" class="swiper-wrapper">
+                
+                <div class="slide-card card-temperature">
+                    <div class="user-area-label">user area</div>
+                    <div class="temperature">67°</div>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: 67%;"></div></div>
+                </div>
+
+                <div class="slide-card card-level">
+                    <div class="user-area-label">user area</div>
+                    <div class="level-info">Lv.17 nick name</div>
+                    <div class="points">p.900</div>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: 90%;"></div></div>
+                </div>
+            </div>
+            <div id="swiper-pagination" class="swiper-pagination">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+
+        <main id="content-scroll-area">
+            <div class="top-content-row">
+                <div class="content-box half-width">whole post</div>
+                <div class="content-box half-width">save</div>
+            </div>
+            <div class="content-box full-width">my writing</div>
+            <div class="content-spacer"></div>
+        </main>
+        
+        <nav id="bottom-nav">
+            <a href="http://127.0.0.1:5500/my_writing/my_writing.html" class="nav-item" data-name="writing">
+                <img src="writing.png" alt="Writing" />
+                <span class="nav-text">writing</span>
+            </a>
+            <a href="#" class="nav-item" data-name="regional-groups">
+                <img src="map.png" alt="Regional Groups" />
+                <span class="nav-text">regional groups</span>
+            </a>
+            <a href="#" class="nav-item" data-name="mission">
+                <img src="reading glasses.png" alt="Mission" />
+                <span class="nav-text">mission</span>
+            </a>
+            <button id="search-fab" class="nav-item active-nav-item" data-name="search" aria-label="검색">
+                <img src="Write a post.png" alt="Search" />
+                <span class="nav-text">search</span>
+            </button>
+        </nav>
+
+        <aside id="side-drawer">
+            <div class="drawer-header">
+                <div class="profile-area">
+                    <div class="profile-image"></div>
+                </div>
+                <button id="drawer-close-btn" aria-label="메뉴 닫기">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="menu-items">
+                <a href="#" class="menu-item">profile</a>
+                <a href="#" class="menu-item">friend</a>
+                <a href="#" class="menu-item">set-up</a>
+                <a href="#" class="menu-item">like post</a>
+                <a href="#" class="menu-item">logout</a>
+            </div>
+        </aside>
+
+        <div id="overlay"></div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggleBtn = document.getElementById('menu-toggle-btn');
+            const drawerCloseBtn = document.getElementById('drawer-close-btn');
+            const sideDrawer = document.getElementById('side-drawer');
+            const overlay = document.getElementById('overlay');
+            const appContainer = document.getElementById('app-container');
+
+            const loginModal = document.getElementById('login-modal');
+            const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+            const modalCancelBtn = document.getElementById('modal-cancel-btn');
+            
+            const swiperWrapper = document.getElementById('swiper-wrapper');
+            const slideContainer = document.getElementById('slide-container');
+            const dots = document.querySelectorAll('.swiper-pagination .dot');
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let currentSlide = 0;
+            const totalSlides = dots.length;
+            let startX = 0;
+            let isDragging = false;
+            let intervalId = null; 
+            
+            // 슬라이드 컨테이너의 가시 영역 너비 (375px - 40px = 335px)
+            const slideDistance = slideContainer.offsetWidth; 
+            const containerPadding = 20;
+
+            // --- 0. 앱 진입점 및 로그인 로직 ---
+            
+            function checkLoginStatus() {
+                const isLoggedIn = false; 
+
+                if (!isLoggedIn) {
+                    loginModal.classList.remove('modal-hidden');
+                    appContainer.style.opacity = '0.3';
+                    appContainer.style.pointerEvents = 'none';
+                    stopAutoSlide(); 
+                } else {
+                    loginModal.classList.add('modal-hidden');
+                    appContainer.style.opacity = '1';
+                    appContainer.style.pointerEvents = 'auto';
+                    startAutoSlide(); 
+                }
+            }
+
+            modalConfirmBtn.addEventListener('click', () => {
+                alert("로그인 페이지로 이동합니다. (실제 구현 시 window.location.href = '/login';)");
+                loginModal.classList.add('modal-hidden');
+                appContainer.style.opacity = '1'; 
+                appContainer.style.pointerEvents = 'auto';
+                startAutoSlide();
+            });
+
+            modalCancelBtn.addEventListener('click', () => {
+                alert("앱/웹에서 나갑니다.");
+                window.close();
+            });
+
+            checkLoginStatus();
+
+
+            // --- 1. 사이드 메뉴 동작 ---
+
+            function openMenu() {
+                sideDrawer.classList.add('active');
+                overlay.classList.add('active');
+            }
+
+            function closeMenu() {
+                sideDrawer.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+
+            menuToggleBtn.addEventListener('click', openMenu);
+            drawerCloseBtn.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', closeMenu);
+
+            
+            // --- 2. 슬라이드 기능 (7초 간격) ---
+
+            function updateSwiper() {
+                let offset = 0;
+                if (currentSlide === 0) {
+                    // 첫 번째 슬라이드는 0 이동
+                    offset = 0;
+                } else {
+                    // 두 번째 슬라이드는 slideDistance만큼 이동하되,
+                    // 컨테이너 좌측 패딩만큼 더 이동해야 중앙에 위치합니다.
+                    // (카드가 swiper-wrapper의 50%를 차지하므로)
+                    offset = slideDistance + containerPadding;
+                }
+                
+                swiperWrapper.style.transform = `translateX(-${offset}px)`;
+
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+            
+            function goToSlide(index) {
+                currentSlide = (index % totalSlides + totalSlides) % totalSlides;
+                updateSwiper();
+            }
+
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+
+            function startAutoSlide() {
+                if (!intervalId) {
+                    // 7000 밀리초 = 7초 유지
+                    intervalId = setInterval(nextSlide, 7000); 
+                }
+            }
+
+            function stopAutoSlide() {
+                if (intervalId) {
+                    clearInterval(intervalId);
+                    intervalId = null;
+                }
+            }
+            
+            // 2-1. 사용자 넘김 (터치/마우스 드래그)
+            slideContainer.addEventListener('mousedown', (e) => {
+                e.preventDefault(); 
+                startX = e.clientX;
+                isDragging = true;
+                swiperWrapper.style.transition = 'none'; 
+                stopAutoSlide();
+            });
+            slideContainer.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                startX = e.touches[0].clientX;
+                isDragging = true;
+                swiperWrapper.style.transition = 'none'; 
+                stopAutoSlide();
+            });
+
+            slideContainer.addEventListener('mouseup', handleSwipeEnd);
+            slideContainer.addEventListener('touchend', handleSwipeEnd);
+            slideContainer.addEventListener('mouseleave', () => { if(isDragging) handleSwipeEnd({ clientX: startX }) }); 
+
+            function handleSwipeEnd(e) {
+                if (!isDragging) return;
+                isDragging = false;
+                
+                const endX = e.type.startsWith('mouse') ? e.clientX : (e.changedTouches ? e.changedTouches[0].clientX : e.clientX);
+                const diffX = startX - endX;
+                const swipeThreshold = 50; 
+
+                if (diffX > swipeThreshold) {
+                    goToSlide(currentSlide + 1);
+                } else if (diffX < -swipeThreshold) {
+                    goToSlide(currentSlide - 1);
+                } else {
+                    updateSwiper(); 
+                }
+                
+                swiperWrapper.style.transition = 'transform 0.3s ease-out';
+                startAutoSlide();
+            }
+
+            // 3. 하단 내비게이션 클릭 효과
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    navItems.forEach(nav => nav.classList.remove('active-nav-item'));
+                    e.currentTarget.classList.add('active-nav-item');
+                });
+            });
+            
+            const initialActive = document.querySelector('[data-name="search"]');
+            if (initialActive) {
+                navItems.forEach(nav => nav.classList.remove('active-nav-item'));
+                initialActive.classList.add('active-nav-item');
+            }
+        });
+    </script>
+</body>
+</html>

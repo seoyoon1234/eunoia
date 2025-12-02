@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whole Post UI</title>
+    <title>Whole Post</title>
     <!-- 아이콘 사용을 위한 CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- 폰트: Noto Sans KR (한글), Varela Round (영문) -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Varela+Round&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" href="./post.css">
 </head>
 <body>
@@ -71,37 +70,27 @@
             </article>
         </main>
 
-        <!-- 배경 장식용 원 (홈버튼 뒤) -->
-        <div class="home-bg-circle"></div>
-
-        <!-- 하단 네비게이션 -->
-        <nav class="navbar">
-            <!-- 1. Writing -->
-            <a href="http://127.0.0.1:5500/page1.html" class="nav-link">
-                <i class="far fa-edit nav-icon-box" style="color: white; -webkit-text-stroke: 0;"></i>
-                <span class="nav-text">writing</span>
-            </a>
-            
-            <!-- 2. Regional Groups -->
-            <a href="http://127.0.0.1:5500/map.html" class="nav-link">
-                <i class="fas fa-heart nav-icon-box" style="-webkit-text-stroke: 2px white;"></i>
-                <span class="nav-text">regional<br>groups</span>
-            </a>
-            
-            <!-- 3. Mission -->
-            <a href="http://127.0.0.1:5500/mission/mission.html" class="nav-link" style="margin-right: 60px;"> <!-- 홈버튼 공간 확보 -->
-                <i class="fas fa-list-ul nav-icon-box" style="color: white; -webkit-text-stroke: 0;"></i>
-                <span class="nav-text">mission</span>
-            </a>
+        <!-- [NEW] 하단 내비게이션 바 (writing, regional groups, mission) -->
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="goToPage('../page1.html')">
+                <i class="fa-regular fa-pen-to-square"></i>
+                <span>writing</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('../map/map.html')">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>regional<br>groups</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('../mission/mission.html')">
+                <i class="fa-solid fa-list-check"></i>
+                <span>mission</span>
+            </div>
         </nav>
 
-        <!-- 4. Home Button (독립적인 위치) -->
-        <a href="http://127.0.0.1:5500/main/main.html" class="nav-home-link">
-            <div class="home-icon-card">
-                <i class="fas fa-home"></i>
-            </div>
-            <span class="home-text">home</span>
-        </a>
+        <!-- [NEW] 우측 하단 둥근 홈 버튼 -->
+        <div class="home-btn-wrapper" onclick="goToPage('../main/main.html')">
+            <i class="fa-solid fa-house"></i>
+            <span>home</span>
+        </div>
 
         <!-- 전체화면 모달 (숨겨져 있음) -->
         <div id="fullPostModal" class="fullscreen-modal">
@@ -118,12 +107,59 @@
     </div>
 
     <script>
-        // 자세히 보기 클릭 시 실행되는 함수
-        function openModal(postId) {
-            const card = document.getElementById(postId);
-            const date = card.querySelector('.post-date').innerText;
-            const content = card.querySelector('.post-content').innerText;
+        /**
+         * 1. 서버 API를 호출하여 데이터를 가져오는 함수
+         */
+        async function fetchData() {
+            try {
+                // 💡 프록시 설정을 가정하고 상대 경로를 사용합니다.
+                // (예: React/Vue 개발 서버에서 Node 서버로 프록시 설정)
+                const response = await fetch('/api/data'); 
 
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const result = await response.json();
+                console.log('Server Data:', result);
+
+                // 2. 받아온 데이터로 페이지 업데이트
+                document.getElementById('server-message').innerText = `✅ 서버 응답: ${result.message}`;
+                renderPosts(result.data);
+
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                document.getElementById('server-message').innerText = `❌ 데이터 로딩 실패: ${error.message}`;
+            }
+        }
+
+        /**
+         * 3. 서버에서 받은 데이터를 기반으로 게시물 카드를 화면에 렌더링
+         */
+        function renderPosts(posts) {
+            const container = document.getElementById('posts-container');
+            container.innerHTML = ''; // 기존 내용 초기화
+
+            posts.forEach(post => {
+                const card = document.createElement('div');
+                card.className = 'post-card';
+                card.id = `post-${post.id}`; // 모달을 위해 ID 설정
+
+                card.innerHTML = `
+                    <div class="post-date">${post.date}</div>
+                    <div class="post-content">${post.content}</div>
+                    <button onclick="openModal('post-${post.id}', '${post.date}', '${post.content.replace(/'/g, "\\'")}')">자세히 보기</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        /**
+         * 4. 자세히 보기 클릭 시 모달 열기
+         * @param {string} postId - 게시물 ID (DOM 탐색용)
+         * @param {string} date - 게시물 날짜
+         * @param {string} content - 게시물 전체 내용
+         */
+        function openModal(postId, date, content) {
             // 모달에 내용 채우기
             document.getElementById('modalDate').innerText = date;
             document.getElementById('modalContent').innerText = content;
@@ -132,10 +168,16 @@
             document.getElementById('fullPostModal').style.display = 'flex';
         }
 
-        // 뒤로가기 클릭 시 실행되는 함수
+        /**
+         * 5. 뒤로가기/닫기 클릭 시 모달 닫기
+         */
         function closeModal() {
             document.getElementById('fullPostModal').style.display = 'none';
         }
+
+        // 페이지 로드 시 데이터 호출 시작
+        fetchData(); 
     </script>
+    <script src="./post.js"></script>
 </body>
 </html>

@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>메인화면 1-1 (드래그 수정)</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>메인화면</title>
+    <!-- FontAwesome 연결 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         /* ========================================================== */
@@ -12,25 +13,22 @@
         /* ========================================================== */
         /* 1. 전역 설정 및 변수 */
         :root {
-            --bg-color: #FAFFF0;
+            --bg-color: #FAFFF1;
             --primary-dark: #50632A; 
             --secondary-dark: #31460E; 
             --light-accent: #CCD9B3; 
+            
             --nav-bg-color: #697C47; 
             --nav-text-color: #F5FEE9; 
-            --fab-label-color: #38471D; 
             --header-icon-color: #50632A; 
 
             --header-height: 70px;
             --slide-height: 220px;
-            --nav-height: 70px;
-            --fab-outer-size: 80px; 
-            --fab-inner-size: 70px; 
+            --nav-height: 80px; /* 새 네비게이션 높이 */
             --container-padding: 20px;
             
-            /* [중요] 슬라이드 카드 간의 간격 */
+            /* 슬라이드 카드 설정 */
             --slide-gap: 20px;
-            /* [중요] 슬라이드 카드의 너비 */
             --slide-card-width: calc(375px - 2 * var(--container-padding)); 
         }
 
@@ -43,7 +41,7 @@
         }
 
         body {
-            background-color: #1a1a1a; 
+            background-color: #111827;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -90,7 +88,6 @@
             position: relative;
             overflow: hidden; 
             margin-bottom: 20px; 
-            /* [추가] 터치 동작을 방해하지 않도록 설정 */
             touch-action: pan-y;
             cursor: grab;
         }
@@ -156,6 +153,7 @@
 
         /* 5. 메인 콘텐츠 영역 */
         #content-scroll-area {
+            /* 헤더, 슬라이드, 네비게이션 높이를 뺀 나머지 공간 */
             height: calc(812px - var(--header-height) - var(--slide-height) - var(--nav-height) - 20px); 
             overflow-y: auto;
             padding: 0 var(--container-padding);
@@ -196,95 +194,83 @@
         }
         .content-spacer { height: 20px; }
 
-        /* 6. 하단 내비게이션 바 및 FAB */
-        #bottom-nav {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            height: var(--nav-height);
-            background-color: var(--nav-bg-color); 
+
+        /* --- 6. [NEW] 하단 내비게이션 바 및 홈 버튼 --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background-color: #6B8E4E;
             display: flex;
-            justify-content: space-between; 
-            align-items: flex-start;
-            padding: 5px var(--container-padding) 0 var(--container-padding); 
-            border-top: 1px solid var(--light-accent); 
-            z-index: 50;
-        }
-        
-        /* 일반 내비게이션 아이템 */
-        .nav-item {
-            display: flex; flex-direction: column; align-items: center;
-            text-decoration: none; color: var(--nav-text-color); 
-            padding-top: 5px; 
-            width: calc( (100% - var(--fab-outer-size) - (var(--container-padding) * 2)) / 3 ); 
-            background: none; border: none; cursor: pointer;
-            position: relative; z-index: 51; 
-        }
-        
-        /* FAB (Search) */
-        #search-fab {
-            position: absolute; 
-            right: var(--container-padding); 
-            bottom: 0; 
-            transform: translateY(-30px); 
-            background-color: transparent; 
-            width: var(--fab-outer-size); 
-            height: var(--fab-outer-size); 
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); 
-            z-index: 60; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
             align-items: center;
+            justify-content: space-between; 
+            /* [중요] 홈 버튼(90px) + 여백(20px) = 110px. 
+               가림 방지를 위해 120px로 설정 */
+            padding-right: 120px; 
+            padding-left: 10px;
+            z-index: 50;
+            box-sizing: border-box;
         }
-        
-        /* FAB의 큰 원형 배경 */
-        #search-fab::before {
-            content: ''; 
-            position: absolute; 
-            width: var(--fab-inner-size); 
-            height: var(--fab-inner-size); 
-            background-color: var(--primary-dark); 
-            border-radius: 50%; 
-            z-index: -1; 
-            top: 5px; 
-            left: 5px; 
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 10px;
+            background: none;
+            border: none;
+            position: relative;
+            z-index: 51;
         }
-        
-        /* FAB 내부 아이콘 */
-        #search-fab .fas {
-            color: var(--bg-color); 
-            font-size: 35px;
-            margin-top: 5px; 
-            z-index: 1; 
-        }
-        
-        /* FAB 내부 텍스트 */
-        #search-fab .nav-text {
-            position: absolute; 
-            bottom: 0px; 
-            left: 50%; 
-            transform: translateX(-50%);
-            color: var(--fab-label-color); 
-            font-size: 10px; 
-            white-space: nowrap; 
-            z-index: 1;
-        }
-        
-        /* 일반 내비게이션 아이템 내부 스타일 */
-        .nav-item .fas {
+
+        .nav-item i {
             font-size: 24px;
-            margin-bottom: 2px;
-            color: var(--nav-text-color); 
-            transition: transform 0.2s; 
-        }
-        .nav-text { 
-            font-size: 10px; text-transform: uppercase; 
-            color: var(--nav-text-color);
-        }
-        .nav-item.active-nav-item:not(#search-fab) { 
-            transform: scale(1.1); 
-            color: var(--bg-color); 
+            margin-bottom: 5px;
+            color: white;
         }
         
+        .nav-item span {
+            color: white;
+            font-size: 10px;
+        }
+
+        /* [NEW] 홈 버튼 */
+        .home-btn-wrapper {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 90px;
+            height: 90px;
+            background-color: #4A5D23;
+            border-radius: 50%;
+            border: 8px solid #6B8E4E;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 52;
+        }
+
+        .home-btn-wrapper i {
+            font-size: 40px;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .home-btn-wrapper span {
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
         /* 7. 사이드 메뉴, 오버레이 */
         #side-drawer { 
             position: absolute; top: 0; right: 0; width: 65%; height: 100%;
@@ -296,10 +282,13 @@
             display: flex; justify-content: space-between; align-items: center;
             padding: 40px 25px 30px 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
+        
         .profile-image {
             width: 50px; height: 50px; border-radius: 50%;
             background-color: var(--bg-color); border: 2px solid var(--light-accent); 
+            cursor: pointer;
         }
+        
         #drawer-close-btn {
             background: none; border: none; color: var(--bg-color); font-size: 30px; cursor: pointer;
         }
@@ -319,7 +308,6 @@
 
 
         /* 8. 로그아웃 확인 모달 스타일 */
-
         #logout-modal {
             position: absolute; 
             top: 0;
@@ -422,30 +410,32 @@
             <div class="content-spacer"></div>
         </main>
         
-        <nav id="bottom-nav">
-            <a href="#" class="nav-item" data-name="writing">
-                <i class="fas fa-pencil-alt"></i> 
-                <span class="nav-text">writing</span>
-            </a>
-            <a href="#" class="nav-item" data-name="regional-groups">
-                <i class="fas fa-users"></i> 
-                <span class="nav-text">regional groups</span>
-            </a>
-            <a href="" class="nav-item" data-name="mission">
-                <i class="fas fa-list-ul"></i> 
-                <span class="nav-text">mission</span>
-            </a>
-            
-            <button id="search-fab" class="nav-item active-nav-item" data-name="search" aria-label="검색">
-                <i class="fas fa-search"></i>
-                <span class="nav-text">search</span>
-            </button>
+        <!-- [NEW] 하단 내비게이션 바 -->
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="goToPage('../page1.html')">
+                <i class="fa-regular fa-pen-to-square"></i>
+                <span>writing</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('../map/map.html')">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>regional<br>groups</span>
+            </div>
+            <div class="nav-item" onclick="goToPage('../mission/mission.html')">
+                <i class="fa-solid fa-list-check"></i>
+                <span>mission</span>
+            </div>
         </nav>
+
+        <!-- [NEW] 우측 하단 둥근 홈 버튼 -->
+        <div class="home-btn-wrapper" onclick="goToPage('../main/main.html')">
+            <i class="fa-solid fa-house"></i>
+            <span>home</span>
+        </div>
 
         <aside id="side-drawer">
             <div class="drawer-header">
                 <div class="profile-area">
-                    <div class="profile-image"></div>
+                    <div class="profile-image" onclick="goToPage('../mypage.html')"></div>
                 </div>
                 <button id="drawer-close-btn" aria-label="메뉴 닫기">
                     <i class="fas fa-bars"></i>
@@ -478,7 +468,7 @@
         /* main.js 코드 시작 (드래그/터치 개선)       */
         /* ========================================================== */
         document.addEventListener('DOMContentLoaded', () => {
-            // ... (기타 요소 정의 생략)
+            
             const menuToggleBtn = document.getElementById('menu-toggle-btn');
             const drawerCloseBtn = document.getElementById('drawer-close-btn');
             const sideDrawer = document.getElementById('side-drawer');
@@ -490,7 +480,6 @@
             const swiperWrapper = document.getElementById('swiper-wrapper');
             const slideContainer = document.getElementById('slide-container');
             const dots = document.querySelectorAll('.swiper-pagination .dot');
-            const navItems = document.querySelectorAll('.nav-item');
             
             let currentSlide = 0;
             const totalSlides = dots.length;
@@ -509,7 +498,7 @@
             // [개선] 슬라이드 이동 거리 (간격 포함)
             const slideDistance = slideCardWidth + slideGap; 
             
-            // --- 1. 사이드 메뉴 동작 (생략) ---
+            // --- 1. 사이드 메뉴 동작 ---
             function openMenu() {
                 sideDrawer.classList.add('active');
                 overlay.classList.add('active');
@@ -548,7 +537,6 @@
             
             // 마우스 드래그 시작
             slideContainer.addEventListener('mousedown', (e) => {
-                // e.preventDefault(); // 기본 드래그 방지
                 startX = e.clientX;
                 isDragging = true;
                 swiperWrapper.style.transition = 'none'; 
@@ -556,26 +544,23 @@
 
             // 터치 시작
             slideContainer.addEventListener('touchstart', (e) => {
-                // e.preventDefault(); // 스크롤 방지용, 여기서는 Y축 스크롤은 허용해야 하므로 제거
                 startX = e.touches[0].clientX;
                 isDragging = true;
                 swiperWrapper.style.transition = 'none'; 
             });
 
-            // 마우스 이동 (드래그 중 실시간 위치 반영)
+            // 마우스 이동
             slideContainer.addEventListener('mousemove', (e) => {
                 if (!isDragging) return;
                 const diffX = e.clientX - startX;
-                // 현재 슬라이드 위치에서 이동 거리를 실시간으로 반영
                 const currentOffset = currentSlide * slideDistance;
                 swiperWrapper.style.transform = `translateX(-${currentOffset - diffX}px)`;
             });
 
-            // 터치 이동 (드래그 중 실시간 위치 반영)
+            // 터치 이동
             slideContainer.addEventListener('touchmove', (e) => {
                 if (!isDragging) return;
                 const diffX = e.touches[0].clientX - startX;
-                // 현재 슬라이드 위치에서 이동 거리를 실시간으로 반영
                 const currentOffset = currentSlide * slideDistance;
                 swiperWrapper.style.transform = `translateX(-${currentOffset - diffX}px)`;
             });
@@ -590,7 +575,6 @@
                 } else if (e.changedTouches) {
                     endX = e.changedTouches[0].clientX;
                 } else {
-                    // 안전 장치
                     isDragging = false;
                     swiperWrapper.style.transition = 'transform 0.3s ease-out';
                     updateSwiper();
@@ -601,13 +585,10 @@
                 const swipeThreshold = 50; 
 
                 if (diffX > swipeThreshold) {
-                    // 왼쪽으로 스와이프 (다음 슬라이드)
                     goToSlide(currentSlide + 1); 
                 } else if (diffX < -swipeThreshold) {
-                    // 오른쪽으로 스와이프 (이전 슬라이드)
                     goToSlide(currentSlide - 1); 
                 } else {
-                    // 임계값 미만, 원래 위치로 복귀
                     updateSwiper(); 
                 }
                 
@@ -615,29 +596,11 @@
                 swiperWrapper.style.transition = 'transform 0.3s ease-out';
             }
 
-            // 마우스 끝/영역 이탈
             slideContainer.addEventListener('mouseup', handleSwipeEnd);
-            // [개선] 영역을 벗어났을 때도 드래그 상태를 해제하고 원상 복구
             slideContainer.addEventListener('mouseleave', handleSwipeEnd); 
-
-            // 터치 끝
             slideContainer.addEventListener('touchend', handleSwipeEnd); 
             
-            // --- 3. 하단 내비게이션 클릭 효과 (생략) ---
-            navItems.forEach(item => {
-                item.addEventListener('click', (e) => {
-                    navItems.forEach(nav => nav.classList.remove('active-nav-item'));
-                    e.currentTarget.classList.add('active-nav-item');
-                });
-            });
-            
-            const initialActive = document.querySelector('[data-name="search"]');
-            if (initialActive) {
-                navItems.forEach(nav => nav.classList.remove('active-nav-item'));
-                initialActive.classList.add('active-nav-item');
-            }
-
-            // --- 4. 사이드 메뉴 항목 클릭 처리 (생략) ---
+            // --- 4. 사이드 메뉴 항목 클릭 처리 ---
             menuItems.forEach(item => {
                 item.addEventListener('click', (e) => {
                     const page = item.getAttribute('data-page');
@@ -651,7 +614,7 @@
                 });
             });
 
-            // --- 5. 로그아웃 모달 기능 (생략) ---
+            // --- 5. 로그아웃 모달 기능 ---
             function openLogoutModal() {
                 logoutModal.classList.remove('modal-hidden');
                 overlay.classList.add('active'); 
@@ -675,9 +638,58 @@
             // 초기 슬라이드 위치 설정
             updateSwiper();
         });
-        /* ========================================================== */
-        /* main.js 코드 종료                       */
-        /* ========================================================== */
+        
+        // 페이지 이동 함수
+        function goToPage(url) {
+            window.location.href = url;
+        }
+        // public/js/main.js (DOMContentLoaded 이벤트 리스너 내부)
+
+// ... (기존 코드: 변수 선언, closeMenu, updateSwiper 등)
+
+// --- [NEW] 3. 서버에서 데이터 로드 ---
+function loadUserData() {
+    // API 엔드포인트 호출 (fetch API 사용)
+    fetch('/api/user-data')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            // 서버에서 받은 데이터로 화면 요소 업데이트
+            console.log('User data loaded:', data);
+            
+            // 온도 카드 업데이트
+            const tempCard = document.querySelector('.card-temperature');
+            if (tempCard) {
+                tempCard.querySelector('.temperature').textContent = `${data.temperature}°`;
+                tempCard.querySelector('.progress-bar').style.width = `${data.progress}%`;
+            }
+
+            // 레벨/포인트 카드 업데이트
+            const levelCard = document.querySelector('.card-level');
+            if (levelCard) {
+                levelCard.querySelector('.level-info').textContent = `Lv.${data.level} ${data.nickname}`;
+                levelCard.querySelector('.points').textContent = `p.${data.points}`;
+                // 만약 레벨 카드에 별도의 진행바가 있다면 해당 데이터 사용
+                const levelProgressBar = levelCard.querySelector('.progress-bar');
+                if (levelProgressBar) {
+                     levelProgressBar.style.width = `${data.progress}%`;
+                }
+            }
+
+        })
+        .catch(error => {
+            console.error('Error fetching user data:', error);
+            // 사용자에게 오류 메시지 표시 등의 처리
+        });
+}
+
+// 페이지 로드 시 사용자 데이터 로드 함수 호출
+loadUserData();
+// ... (기존 코드: updateSwiper 호출)
     </script>
 </body>
 </html>

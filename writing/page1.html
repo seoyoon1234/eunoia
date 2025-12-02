@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선행 기록 페이지</title>
+    <!-- 아이콘 사용을 위한 FontAwesome CDN 추가 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+   
+    <div class="header">
+        <input type="text" class="title-input" placeholder="i title ..." id="title-input">
+        <button class="action-button" id="save-button">save</button>
+        <button class="action-button" id="post-button">post</button>
+        <button class="action-button" id="delete-button">delete</button>
+    </div>
+
+    <div class="toolbar">
+        <label for="image-upload" class="tool-item">image +</label>
+        <input type="file" id="image-upload" accept="image/*" style="display: none;">
+       
+        <div class="tool-item" id="bold-button">B</div>
+        <div class="tool-item" id="italic-button">I</div>
+        <div class="tool-item" id="underline-button">U</div>
+       
+        <div class="tool-item">
+            <input type="number" id="font-size-input" value="16" min="1" max="100">
+            <span style="font-size: 14px; margin-left: 3px;">px</span>
+        </div>
+       
+        <div class="tool-item" id="font-color-item">
+            A
+            <input type="color" id="font-color-picker" class="color-picker-input">
+        </div>
+       
+        <div class="tool-item" id="bg-color-item">
+            <input type="color" id="bg-color-picker" class="color-picker-input">
+        </div>
+       
+        <div class="tool-item">
+            <select id="font-style-select">
+                <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">시스템 기본</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Verdana, Geneva, sans-serif">Verdana</option>
+                <option value="'Courier New', Courier, monospace">Courier New</option>
+                <option value="'Georgia', serif">Georgia</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="writing-area">
+        <div id="content" contenteditable="true" data-placeholder="I Click the write....">I Click the write....</div>
+    </div>
+   
+    <div class="tag-area">
+        <div class="tag-input-wrapper">
+            <input type="text" id="tag-input" placeholder="# tag or @ person">
+        </div>
+        <div id="tag-display-area"></div>
+        <div class="post-settings">
+            <div class="setting-item">
+                <label for="visibility-select">공개 대상:</label>
+                <select id="visibility-select">
+                    <option value="public">공개</option>
+                    <option value="friends">친구</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label for="nickname-select">닉네임 표시:</label>
+                <select id="nickname-select">
+                    <option value="anonymous">익명</option>
+                    <option value="alias">별명</option>
+                </select>
+            </div>
+        </div>
+    </div>
+   
+    <!-- [NEW] 하단 내비게이션 바 -->
+    <nav class="bottom-nav">
+        <div class="nav-item" onclick="goToPage('../page1.html')">
+            <i class="fa-regular fa-pen-to-square"></i>
+            <span>writing</span>
+        </div>
+        <div class="nav-item" onclick="goToPage('../map/map.html')">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>regional<br>groups</span>
+        </div>
+        <div class="nav-item" onclick="goToPage('../mission/mission.html')">
+            <i class="fa-solid fa-list-check"></i>
+            <span>mission</span>
+        </div>
+    </nav>
+
+    <!-- [NEW] 우측 하단 둥근 홈 버튼 -->
+    <div class="home-btn-wrapper" onclick="goToPage('../main/main.html')">
+        <i class="fa-solid fa-house"></i>
+        <span>home</span>
+    </div>
+
+</div>
+
+<script></script>
+
+</body>
+</html>

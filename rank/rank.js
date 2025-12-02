@@ -1,23 +1,105 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 모든 이미지 태그를 찾음
+
+const express = require('express');
+const cors = require('cors');
+const app = express();
+const port = process.env.PORT || 5000;
+
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:3000').split(',');
+
+const corsOptions = {
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error(' Not allowed by CORS'));
+        }
+    },
+    credentials: true
+};
+
+app.use(cors(corsOptions));
+app.use(express.json()); 
+
+app.get('/api/data', (req, res) => {
+    console.log('API request received');
+    
+    const serverData = { 
+        message: 'Hello from Node.js Server!', 
+        timestamp: new Date().toISOString(),
+        data: [10, 20, 30] 
+    };
+
+    res.status(200).json(serverData);
+});
+
+app.listen(port, () => {
+    console.log(`✅ Server is running on http://localhost:${port}`);
+    console.log(`Allowed Origins: ${allowedOrigins.join(', ')}`);
+});
+
+/**
+ * 서버에서 데이터를 가져와 DOM을 업데이트하는 함수
+ * @param {string} apiUrl - API 엔드포인트 주소
+ * @param {string} elementId - 결과를 표시할 DOM 요소의 ID
+ */
+export async function fetchData(apiUrl, elementId = 'server-message') {
+    const resultElement = document.getElementById(elementId);
+    
+    if (resultElement) {
+        resultElement.textContent = '데이터 로딩 중...';
+    }
+
+    try {
+
+        const response = await fetch(apiUrl);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log(' Server Data Received:', data);
+
+        if (resultElement) {
+            resultElement.textContent = `서버 메시지: ${data.message} (데이터: ${data.data.join(', ')})`;
+        }
+
+    } catch (error) {
+        console.error(' Error fetching data:', error);
+        if (resultElement) {
+            resultElement.textContent = `데이터 로딩 실패: ${error.message}`;
+        }
+    }
+}
+
+
+export function initializeImageFallback() {
     const images = document.querySelectorAll('img');
 
     images.forEach(img => {
-        // 이미지를 불러오지 못했을 때 실행되는 함수
         img.onerror = function() {
-            // 이미지의 alt 속성 값의 첫 글자 가져오기 (예: Writing -> W)
             const altText = this.getAttribute('alt') || '?';
             const firstChar = altText.charAt(0).toUpperCase();
             
-            // 현재 이미지 영역의 크기 가져오기
             const width = this.clientWidth || 40;
             const height = this.clientHeight || 40;
             
-            // 임시 이미지 사이트(placehold.co) 주소로 이미지 교체
-            this.src = `https://placehold.co/${width}x${height}/333c20/white?text=${firstChar}`;
+            this.src = `https://placehold.co/${width}x${height}/007bff/white?text=${firstChar}`; 
             
-            // 무한 반복 방지를 위해 에러 처리 함수 제거
             this.onerror = null;
         };
     });
+}
+
+import { fetchData } from './fetch-api.js';
+import { initializeImageFallback } from './image-fallback.js';
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+
+    const API_URL = '/api/data'; 
+    fetchData(API_URL);
+
+    initializeImageFallback();
 });
+
